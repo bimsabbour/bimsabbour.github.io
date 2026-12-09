@@ -76,9 +76,10 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}h3{font-size:20px;font-weigh
 .hfig{position:relative;aspect-ratio:1/1.05;max-height:78svh;width:100%}
 .hfig svg{width:100%;height:100%}
 .hfig canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y;outline:none}.hfig canvas:active{cursor:grabbing}
-.lyr{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:100%}
+.lyr{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:100%}
 .lyr button{min-height:36px;padding:0 12px;border-radius:40px;border:1px solid rgba(255,255,255,.3);background:rgba(16,42,67,.8);color:#B8C7D6;font:600 13px Inter,"IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .lyr button[data-g=replay]{color:#fff}.lyr button[aria-pressed=true]{border-color:var(--gold);color:#fff}.lyr button[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-end:7px;vertical-align:1px}
+.mname{flex-basis:100%;text-align:center;margin-bottom:6px;line-height:1.3}.mname b{display:block;font:800 17px Manrope,"IBM Plex Sans Arabic",sans-serif;color:#fff}.lyr .mname span{display:block;margin:2px 0 0;font-size:13px;color:var(--gold)}
 .lyr span{font-size:12.5px;color:#8FA6BD;margin-inline-start:6px}
 .c3{bottom:14%!important}@media(max-width:600px){.c3{display:none}.lyr{bottom:-14px}}
 .chip{position:absolute;background:rgba(16,42,67,.85);border:1px solid rgba(197,161,90,.5);color:#fff;font-size:13px;padding:8px 12px;border-radius:4px;backdrop-filter:blur(4px);white-space:nowrap}
@@ -109,7 +110,7 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}h3{font-size:20px;font-weigh
       <div class="chip c1"><b>LOD 350</b><span data-i="ch1">Federated model</span></div>
       <div class="chip c2"><b>0</b><span data-i="ch2">Open clashes</span></div>
       <div class="chip c3"><b>7D</b><span data-i="ch3">Facility management</span></div>
-      <div class="lyr" id="lyr" hidden><button type="button" data-g="arch" aria-pressed="true" data-i="lA">Architecture</button><button type="button" data-g="str" aria-pressed="true" data-i="lS">Structure</button><button type="button" data-g="mep" aria-pressed="true" data-i="lM">MEP</button><button type="button" data-g="replay" data-i="lR">↻ Replay build</button><span data-i="lH">Arab Open University · drag to rotate</span></div>
+      <div class="lyr" id="lyr" hidden><div class="mname"><b data-i="mN">Arab Open University (AOU)</b><span data-i="mL">Campus building · Egypt</span></div><button type="button" data-g="arch" aria-pressed="true" data-i="lA">Architecture</button><button type="button" data-g="str" aria-pressed="true" data-i="lS">Structure</button><button type="button" data-g="mep" aria-pressed="true" data-i="lM">MEP</button><button type="button" data-g="replay" data-i="lR">↻ Replay build</button><span data-i="lH">Drag to rotate</span></div>
     </div>
   </div>
 </section>
@@ -325,7 +326,7 @@ textarea{min-height:130px;resize:vertical}
 <script>
 {
 const T={en:{},ar:{brand:"BIM SABBOUR",nAbout:"من نحن",nServices:"خدماتنا",nProjects:"مشروعاتنا",nBim:"BIM والابتكار",nWhy:"لماذا نحن",nContact:"تواصل معنا",consult:"اطلب استشارة",
-kick:"استشارات هندسية وحلول BIM",since:"منذ 1957",ftK:"قصة نجاح على Autodesk",ftB:"كيف خفّضت صبور للاستشارات وقت التنسيق بنسبة 30% عبر مشروعاتها",ftS:"الجامعة العربية المفتوحة · تنسيق BIM عبر Autodesk Docs · دورات مراجعة أسرع بنسبة 30–40%",intro:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وشهدت نموًا وتطورًا مستمرين على مر السنين. ويحمل BIM SABBOUR هذا الإرث إلى هندسة منسّقة قائمة على النموذج.",h1:"التميّز الهندسي من خلال الابتكار.",sub:"تصميم هندسي متكامل، وحلول تنفيذ، وتقنيات BIM متقدمة.",b1:"استكشف خدماتنا",b2:"شاهد مشروعاتنا",b3:"تواصل معنا",ch1:"نموذج موحّد",ch2:"تعارضات مفتوحة",ch3:"إدارة المرافق",lA:"المعماري",lS:"الإنشائي",lM:"الكهروميكانيكي",lH:"الجامعة العربية المفتوحة · اسحب للتدوير",lR:"↻ إعادة البناء",
+kick:"استشارات هندسية وحلول BIM",since:"منذ 1957",ftK:"قصة نجاح على Autodesk",ftB:"كيف خفّضت صبور للاستشارات وقت التنسيق بنسبة 30% عبر مشروعاتها",ftS:"الجامعة العربية المفتوحة · تنسيق BIM عبر Autodesk Docs · دورات مراجعة أسرع بنسبة 30–40%",intro:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وشهدت نموًا وتطورًا مستمرين على مر السنين. ويحمل BIM SABBOUR هذا الإرث إلى هندسة منسّقة قائمة على النموذج.",h1:"التميّز الهندسي من خلال الابتكار.",sub:"تصميم هندسي متكامل، وحلول تنفيذ، وتقنيات BIM متقدمة.",b1:"استكشف خدماتنا",b2:"شاهد مشروعاتنا",b3:"تواصل معنا",ch1:"نموذج موحّد",ch2:"تعارضات مفتوحة",ch3:"إدارة المرافق",lA:"المعماري",lS:"الإنشائي",lM:"الكهروميكانيكي",lH:"اسحب للتدوير",mN:"الجامعة العربية المفتوحة (AOU)",mL:"مبنى الحرم الجامعي · مصر",lR:"↻ إعادة البناء",
 abT:"فريق واحد متكامل، من الفكرة الأولى حتى التسليم النهائي.",abP1:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وتمارس الاستشارات الهندسية منذ عام 1957. يجمع BIM SABBOUR هذا الإرث مع التصميم متعدد التخصصات، وتنفيذ المشروعات، وإدارة المشروعات، ونمذجة معلومات البناء (BIM)، ويطبّق مهندسونا المعايير الدولية وسير العمل الرقمي لتسليم مشروعات دقيقة ومنسّقة وقابلة للتنفيذ.",abP2:"يعمل كل مشروع على نموذج منسّق واحد، لتبقى قرارات التصميم والتنسيق وأعمال الموقع متوافقة طوال دورة حياة المشروع.",
 abP3:"في عام 2025، رُشّحت صبور للاستشارات من قِبل Big 5 Egypt لجائزة أفضل شركة معمارية للعام، وتخدم اليوم عملاءها في مصر والمملكة العربية السعودية وخارجهما.",visT:"الرؤية",visP:"أن نكون مرجعًا إقليميًا رائدًا في الهندسة المتكاملة والتشييد الرقمي.",misT:"الرسالة",misP:"تقديم حلول هندسية دقيقة ومنسّقة وفعّالة التكلفة من خلال الخبرة الفنية وتقنيات BIM المتقدمة.",valT:"القيم",valP:"النزاهة، والدقة، والتعاون، والتحسين المستمر.",
 svT:"خدمات تغطي دورة حياة المشروع بالكامل",svP:"أربعة محاور خدمية متكاملة يقدّمها فريق واحد منسّق على نموذج واحد.",
@@ -390,7 +391,7 @@ function iso(f,o={}){
 }
 const H=document.getElementById('heroSvg');H.innerHTML=iso(9,{id:'h'});H.firstElementChild.classList.add('draw');
 
-let lang='en';try{lang=localStorage.getItem('lang')||'en'}catch(e){}
+let lang='en';
 let tab=0,cat='all',step=3;
 const $=id=>document.getElementById(id),tx=o=>o[lang];
 
