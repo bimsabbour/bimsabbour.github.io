@@ -564,7 +564,7 @@ function hero3D(){
 
   /* swap in the real AOU Cairo architecture model (exported from Navisworks) once it has loaded */
   let real=null;
-  if(T3.GLTFLoader){new T3.GLTFLoader().load('models/aou-arch.glb',gl=>{
+  if(T3.GLTFLoader){new T3.GLTFLoader().load('models/aou-arch.json',gl=>{
     const root=gl.scene,bb0=new T3.Box3().setFromObject(root),sz=bb0.getSize(new T3.Vector3()),sc=21/Math.max(sz.x,sz.z),ctr=bb0.getCenter(new T3.Vector3());
     const CL={facade:0xe3d4be,wall:0xd8c9b2,conc:0xb2bac2,floor:0xcfd3d6,glass:0x2a4650};
     const pS=new T3.Plane(new T3.Vector3(0,-1,0),0),pA=new T3.Plane(new T3.Vector3(0,-1,0),0);
