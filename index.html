@@ -78,7 +78,7 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}h3{font-size:20px;font-weigh
 .hfig canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y;outline:none}.hfig canvas:active{cursor:grabbing}
 .lyr{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:100%}
 .lyr button{min-height:36px;padding:0 12px;border-radius:40px;border:1px solid rgba(255,255,255,.3);background:rgba(16,42,67,.8);color:#B8C7D6;font:600 13px Inter,"IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-.lyr button[aria-pressed=true]{border-color:var(--gold);color:#fff}.lyr button[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-end:7px;vertical-align:1px}
+.lyr button[data-g=replay]{color:#fff}.lyr button[aria-pressed=true]{border-color:var(--gold);color:#fff}.lyr button[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-end:7px;vertical-align:1px}
 .lyr span{font-size:12.5px;color:#8FA6BD;margin-inline-start:6px}
 .c3{bottom:14%!important}@media(max-width:600px){.c3{display:none}.lyr{bottom:-14px}}
 .chip{position:absolute;background:rgba(16,42,67,.85);border:1px solid rgba(197,161,90,.5);color:#fff;font-size:13px;padding:8px 12px;border-radius:4px;backdrop-filter:blur(4px);white-space:nowrap}
@@ -104,12 +104,12 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}h3{font-size:20px;font-weigh
       </div>
       <a class="feat" href="https://www.autodesk.com/customer-stories/sabbour-consulting-customer-story"><small data-i="ftK">Autodesk customer story</small><b data-i="ftB">How Sabbour Consulting reduced coordination time by 30% across projects</b><span data-i="ftS">Arab Open University · BIM coordination on Autodesk Docs · review cycles 30–40% faster</span></a>
     </div>
-    <div class="hfig" aria-label="Interactive 3D BIM model of a building">
+    <div class="hfig" aria-label="Interactive 3D model of the Arab Open University building">
       <div id="heroSvg" style="width:100%;height:100%"></div>
       <div class="chip c1"><b>LOD 350</b><span data-i="ch1">Federated model</span></div>
       <div class="chip c2"><b>0</b><span data-i="ch2">Open clashes</span></div>
       <div class="chip c3"><b>7D</b><span data-i="ch3">Facility management</span></div>
-      <div class="lyr" id="lyr" hidden><button type="button" data-g="arch" aria-pressed="true" data-i="lA">Architecture</button><button type="button" data-g="str" aria-pressed="true" data-i="lS">Structure</button><button type="button" data-g="mep" aria-pressed="true" data-i="lM">MEP</button><span data-i="lH">Drag to rotate</span></div>
+      <div class="lyr" id="lyr" hidden><button type="button" data-g="arch" aria-pressed="true" data-i="lA">Architecture</button><button type="button" data-g="str" aria-pressed="true" data-i="lS">Structure</button><button type="button" data-g="mep" aria-pressed="true" data-i="lM">MEP</button><button type="button" data-g="replay" data-i="lR">↻ Replay build</button><span data-i="lH">Arab Open University · drag to rotate</span></div>
     </div>
   </div>
 </section>
@@ -325,7 +325,7 @@ textarea{min-height:130px;resize:vertical}
 <script>
 {
 const T={en:{},ar:{brand:"BIM SABBOUR",nAbout:"من نحن",nServices:"خدماتنا",nProjects:"مشروعاتنا",nBim:"BIM والابتكار",nWhy:"لماذا نحن",nContact:"تواصل معنا",consult:"اطلب استشارة",
-kick:"استشارات هندسية وحلول BIM",since:"منذ 1957",ftK:"قصة نجاح على Autodesk",ftB:"كيف خفّضت صبور للاستشارات وقت التنسيق بنسبة 30% عبر مشروعاتها",ftS:"الجامعة العربية المفتوحة · تنسيق BIM عبر Autodesk Docs · دورات مراجعة أسرع بنسبة 30–40%",intro:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وشهدت نموًا وتطورًا مستمرين على مر السنين. ويحمل BIM SABBOUR هذا الإرث إلى هندسة منسّقة قائمة على النموذج.",h1:"التميّز الهندسي من خلال الابتكار.",sub:"تصميم هندسي متكامل، وحلول تنفيذ، وتقنيات BIM متقدمة.",b1:"استكشف خدماتنا",b2:"شاهد مشروعاتنا",b3:"تواصل معنا",ch1:"نموذج موحّد",ch2:"تعارضات مفتوحة",ch3:"إدارة المرافق",lA:"المعماري",lS:"الإنشائي",lM:"الكهروميكانيكي",lH:"اسحب للتدوير",
+kick:"استشارات هندسية وحلول BIM",since:"منذ 1957",ftK:"قصة نجاح على Autodesk",ftB:"كيف خفّضت صبور للاستشارات وقت التنسيق بنسبة 30% عبر مشروعاتها",ftS:"الجامعة العربية المفتوحة · تنسيق BIM عبر Autodesk Docs · دورات مراجعة أسرع بنسبة 30–40%",intro:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وشهدت نموًا وتطورًا مستمرين على مر السنين. ويحمل BIM SABBOUR هذا الإرث إلى هندسة منسّقة قائمة على النموذج.",h1:"التميّز الهندسي من خلال الابتكار.",sub:"تصميم هندسي متكامل، وحلول تنفيذ، وتقنيات BIM متقدمة.",b1:"استكشف خدماتنا",b2:"شاهد مشروعاتنا",b3:"تواصل معنا",ch1:"نموذج موحّد",ch2:"تعارضات مفتوحة",ch3:"إدارة المرافق",lA:"المعماري",lS:"الإنشائي",lM:"الكهروميكانيكي",lH:"الجامعة العربية المفتوحة · اسحب للتدوير",lR:"↻ إعادة البناء",
 abT:"فريق واحد متكامل، من الفكرة الأولى حتى التسليم النهائي.",abP1:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وتمارس الاستشارات الهندسية منذ عام 1957. يجمع BIM SABBOUR هذا الإرث مع التصميم متعدد التخصصات، وتنفيذ المشروعات، وإدارة المشروعات، ونمذجة معلومات البناء (BIM)، ويطبّق مهندسونا المعايير الدولية وسير العمل الرقمي لتسليم مشروعات دقيقة ومنسّقة وقابلة للتنفيذ.",abP2:"يعمل كل مشروع على نموذج منسّق واحد، لتبقى قرارات التصميم والتنسيق وأعمال الموقع متوافقة طوال دورة حياة المشروع.",
 abP3:"في عام 2025، رُشّحت صبور للاستشارات من قِبل Big 5 Egypt لجائزة أفضل شركة معمارية للعام، وتخدم اليوم عملاءها في مصر والمملكة العربية السعودية وخارجهما.",visT:"الرؤية",visP:"أن نكون مرجعًا إقليميًا رائدًا في الهندسة المتكاملة والتشييد الرقمي.",misT:"الرسالة",misP:"تقديم حلول هندسية دقيقة ومنسّقة وفعّالة التكلفة من خلال الخبرة الفنية وتقنيات BIM المتقدمة.",valT:"القيم",valP:"النزاهة، والدقة، والتعاون، والتحسين المستمر.",
 svT:"خدمات تغطي دورة حياة المشروع بالكامل",svP:"أربعة محاور خدمية متكاملة يقدّمها فريق واحد منسّق على نموذج واحد.",
@@ -462,62 +462,83 @@ $('form').addEventListener('submit',e=>{
   $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('cpy').textContent=tx(M.cd)}catch(err){}};
 });
 $('yr').textContent=new Date().getFullYear();
-/* interactive 3D hero model (three.js); the SVG above stays if WebGL is unavailable */
+/* interactive 3D hero: Arab Open University campus building, assembled live; the SVG stays if WebGL is unavailable */
 function hero3D(){
   const T3=window.THREE;if(!T3)return;
   let R;try{R=new T3.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
   const box=H,lyr=$('lyr'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   R.setPixelRatio(Math.min(devicePixelRatio,2));
-  const S=new T3.Scene(),C=new T3.PerspectiveCamera(32,1,.1,200);
-  C.position.set(19.5,13.5,21.5);C.lookAt(0,4.8,0);
-  S.add(new T3.HemisphereLight(0xcfe6f5,0x0b1e31,1.05));
-  const sun=new T3.DirectionalLight(0xffffff,.85);sun.position.set(12,22,9);S.add(sun);
-  const grid=new T3.GridHelper(34,34,0x2f5578,0x1b3753);grid.position.y=-.07;S.add(grid);
-  const base=new T3.Mesh(new T3.CircleGeometry(7.6,64),new T3.MeshBasicMaterial({color:0x0b1e31,transparent:true,opacity:.55}));base.rotation.x=-Math.PI/2;base.position.y=-.06;S.add(base);
+  const S=new T3.Scene(),C=new T3.PerspectiveCamera(30,1,.1,300);
+  C.position.set(31,17,33);C.lookAt(0,3.4,0);
+  S.add(new T3.HemisphereLight(0xfff4e2,0x0b1e31,1.0));
+  const sun=new T3.DirectionalLight(0xffe9c9,.95);sun.position.set(-14,24,18);S.add(sun);
+  const fill=new T3.DirectionalLight(0x9cc8ea,.35);fill.position.set(18,8,-10);S.add(fill);
+  const grid=new T3.GridHelper(48,48,0x2f5578,0x1b3753);grid.position.y=-.05;S.add(grid);
+  const base=new T3.Mesh(new T3.CircleGeometry(15,72),new T3.MeshBasicMaterial({color:0x0b1e31,transparent:true,opacity:.55}));base.rotation.x=-Math.PI/2;base.position.y=-.04;S.add(base);
   const B=new T3.Group();S.add(B);
   const G={arch:new T3.Group(),str:new T3.Group(),mep:new T3.Group()};Object.values(G).forEach(g=>B.add(g));
-  const N=10,fh=1,W=6,D=5,Ht=N*fh;
-  const M=(c,o={})=>new T3.MeshStandardMaterial({color:c,roughness:.6,metalness:.1,...o});
-  const line=(geo,c,op)=>new T3.LineSegments(new T3.EdgesGeometry(geo),new T3.LineBasicMaterial({color:c,transparent:true,opacity:op}));
-  const floors=[];
-  const slabG=new T3.BoxGeometry(W+.3,.14,D+.3),slabM=M(0xc5d3e1);
-  for(let i=0;i<=N;i++){const f=new T3.Group();f.position.y=i*fh;
-    const s=new T3.Mesh(slabG,slabM);f.add(s);f.add(line(slabG,0xffffff,.55));G.str.add(f);floors.push(f)}
-  const colG=new T3.BoxGeometry(.24,Ht,.24);colG.translate(0,Ht/2,0);const colM=M(0x9fb3c8);const cols=[];
-  for(const x of [-W/2+.2,-W/6,W/6,W/2-.2])for(const z of [-D/2+.2,0,D/2-.2]){const c=new T3.Mesh(colG,colM);c.position.set(x,0,z);G.str.add(c);cols.push(c)}
-  const coreG=new T3.BoxGeometry(1.5,Ht+.6,1.3);coreG.translate(0,(Ht+.6)/2,0);const core=new T3.Mesh(coreG,M(0x7f93a8));core.position.set(-1.2,0,0);G.str.add(core);cols.push(core);
-  const glG=new T3.BoxGeometry(W,Ht,D);glG.translate(0,Ht/2,0);
-  const glass=new T3.Mesh(glG,new T3.MeshStandardMaterial({color:0x3a86c4,transparent:true,opacity:.32,roughness:.15,metalness:.3,depthWrite:false}));G.arch.add(glass);
-  const glE=line(glG,0xbbddee,.9);G.arch.add(glE);
-  for(let i=1;i<N;i++){const g=new T3.BoxGeometry(W+.02,.03,D+.02);const m=line(g,0xbbddee,.35);m.position.y=i*fh;G.arch.add(m)}
-  for(let k=1;k<6;k++){const x=-W/2+k*W/6;for(const z of [-D/2,D/2]){const g=new T3.BoxGeometry(.03,Ht,.03);g.translate(0,Ht/2,0);const m=new T3.Mesh(g,new T3.MeshBasicMaterial({color:0xbbddee,transparent:true,opacity:.35}));m.position.set(x,0,z);G.arch.add(m)}}
-  const mep=[];const rise=(x,z,c)=>{const g=new T3.CylinderGeometry(.09,.09,Ht,12);g.translate(0,Ht/2,0);const m=new T3.Mesh(g,M(c,{emissive:c,emissiveIntensity:.35}));m.position.set(x,0,z);G.mep.add(m);mep.push(m)};
-  rise(1.4,1.1,0xC5A15A);rise(1.75,1.1,0x7FD1E8);rise(1.4,-1.2,0x7FD1E8);
-  for(let i=0;i<N;i++){const y=i*fh+.78;
-    const d=new T3.Mesh(new T3.BoxGeometry(W-.8,.16,.22),M(0x7FD1E8,{emissive:0x7FD1E8,emissiveIntensity:.25}));d.position.set(.2,y,1.1);G.mep.add(d);mep.push(d);
-    if(i%2===0){const p=new T3.Mesh(new T3.CylinderGeometry(.06,.06,D-.8,10),M(0xC5A15A,{emissive:0xC5A15A,emissiveIntensity:.3}));p.rotation.x=Math.PI/2;p.position.set(1.4,y-.12,0);G.mep.add(p);mep.push(p)}}
-  const clash=new T3.Mesh(new T3.SphereGeometry(.22,20,16),new T3.MeshBasicMaterial({color:0xC5A15A,transparent:true,opacity:.9}));clash.position.set(1.4,6*fh+.78,1.1);G.mep.add(clash);
-  const ring=new T3.Mesh(new T3.RingGeometry(.3,.36,32),new T3.MeshBasicMaterial({color:0xC5A15A,transparent:true,side:T3.DoubleSide}));ring.position.copy(clash.position);G.mep.add(ring);
-  R.domElement.setAttribute('aria-label','3D BIM model, drag to rotate');R.domElement.tabIndex=0;
+  const A=[];/* animated parts: {o,t,d,k:'rise'|'drop'|'fade',op} */
+  const mat=(c,o={})=>new T3.MeshStandardMaterial({color:c,roughness:.85,metalness:.02,...o});
+  const SAND=0xdcc9aa,SAND2=0xcdb894,GLASS=0x1f2f3d,STR=0xa9bccd,WARM=0xffe0a6;
+  const mk=(g,w,hh,d,m,x,y,z,k,t,du)=>{const geo=new T3.BoxGeometry(w,hh,d);geo.translate(0,hh/2,0);const o=new T3.Mesh(geo,k==='fade'?m.clone():m);o.position.set(x,y,z);g.add(o);if(k){const a={o,t,d:du||.6,k,y};if(k==='fade'){a.op=o.material.opacity;o.material.transparent=true}A.push(a)}return o};
+  const W=16,D=10,LV=[0,2.6,4.6,6.6,8.2],TOP=8.2;
+  /* structure: slabs, columns, core rise floor by floor */
+  const sm=mat(0xe6edf3),cm=mat(STR);
+  for(let i=0;i<LV.length;i++){mk(G.str,W-.4,.2,D-.4,sm,0,LV[i],0,'rise',.15+i*.42,.35)}
+  for(let f=0;f<LV.length-1;f++){const hh=LV[f+1]-LV[f];
+    for(const x of [-7,-3.5,0,3.5,7])for(const z of [-4,0,4])mk(G.str,.32,hh,.32,cm,x,LV[f],z,'rise',.2+f*.42,.4);
+    mk(G.str,2.2,hh,2.2,mat(0x8ea3b8),-5,LV[f],-2.4,'rise',.2+f*.42,.4)}
+  /* MEP inside */
+  const gold=mat(0xC5A15A,{emissive:0xC5A15A,emissiveIntensity:.35}),cyan=mat(0x7FD1E8,{emissive:0x7FD1E8,emissiveIntensity:.3});
+  const risers=[[-3.2,-2.6,gold],[-2.7,-2.6,cyan]];
+  risers.forEach(([x,z,m])=>{const g=new T3.CylinderGeometry(.1,.1,TOP,10);g.translate(0,TOP/2,0);const o=new T3.Mesh(g,m);o.position.set(x,0,z);G.mep.add(o);A.push({o,t:2,d:1,k:'rise'})});
+  for(let f=0;f<3;f++){mk(G.mep,12,.22,.3,cyan,0,LV[f+1]-.55,-2.6,'rise',2.2+f*.2,.5);const pp=mk(G.mep,.14,.14,7,gold,-3.2,LV[f+1]-.85,0,'rise',2.3+f*.2,.5)}
+  const clash=new T3.Mesh(new T3.SphereGeometry(.28,20,16),new T3.MeshBasicMaterial({color:0xC5A15A}));clash.position.set(-3.2,LV[2]-.7,-2.6);G.mep.add(clash);
+  const ring=new T3.Mesh(new T3.RingGeometry(.38,.46,32),new T3.MeshBasicMaterial({color:0xC5A15A,transparent:true,side:T3.DoubleSide}));ring.position.copy(clash.position);G.mep.add(ring);
+  /* architecture: sand stone envelope */
+  const sand=mat(SAND),sand2=mat(SAND2),glass=mat(GLASS,{roughness:.15,metalness:.6,transparent:true,opacity:.9}),warm=new T3.MeshBasicMaterial({color:WARM}),dark=mat(0x2a2620);
+  const T0=2.4;
+  mk(G.arch,W,TOP+.4,.3,sand,0,0,-D/2,'rise',T0,.8);                   /* back wall */
+  mk(G.arch,.3,TOP+.4,D,sand,-W/2,0,0,'rise',T0+.1,.8);                 /* left wall */
+  mk(G.arch,.3,TOP+.4,D,sand,W/2,0,0,'rise',T0+.15,.8);                 /* right wall */
+  for(let f=1;f<4;f++)for(let k=0;k<6;k++)mk(G.arch,.06,1.2,1.1,glass,-W/2-.17,LV[f]+.5,-3.8+k*1.5,'fade',T0+.9+f*.1,.5); /* side windows */
+  /* right solid block projecting forward, with vertical slots */
+  mk(G.arch,5,TOP+.4,3.4,sand2,5.5,0,3.5,'rise',T0+.2,.9);
+  for(let r=0;r<5;r++)for(let c=0;c<4;c++)mk(G.arch,.16,.9,.06,dark,4+c*.9+(r%2)*.45,1.2+r*1.4,5.22,'fade',T0+1.4+r*.05,.4);
+  /* ground floor sand piers with warm light strips, recessed glazed lobby */
+  mk(G.arch,5,LV[2],.5,sand,-5.5,0,4.75,'rise',T0+.25,.8);
+  for(const x of [-7.2,-5.5,-3.8])mk(G.arch,.12,LV[2]-.6,.05,warm,x,.3,5.02,'fade',T0+2.6,.6);
+  mk(G.arch,6,LV[2],.08,glass,0,0,4.3,'fade',T0+1.3,.7);
+  for(let k=0;k<=6;k++)mk(G.arch,.06,LV[2],.1,sand2,-3+k,0,4.36,'rise',T0+1.4,.4);
+  mk(G.arch,6,.08,.1,sand2,0,LV[1],4.36,'rise',T0+1.5,.3);
+  /* upper front: dark glazing behind deep vertical fins */
+  mk(G.arch,11,LV[4]-LV[2]-1.2,.08,glass,-2.5,LV[2],4.6,'fade',T0+1.5,.6);
+  for(let k=0;k<12;k++)mk(G.arch,.2,LV[4]-LV[2]-1.2,.9,sand,-7.9+k*.98,LV[2],5,'drop',T0+1.8+k*.08,.5);
+  /* cantilevered perforated crown band across the front */
+  mk(G.arch,W+.4,1.6,.5,sand,0,TOP-1.2,5.25,'drop',T0+2.8,.6);
+  for(let r=0;r<3;r++)for(let c=0;c<30;c++)mk(G.arch,.14,.3,.05,dark,-7.6+c*.52+(r%2)*.26,TOP-1+r*.45,5.52,'fade',T0+3.3+c*.015,.3);
+  mk(G.arch,W,.3,D,sand,0,TOP,0,'rise',T0+2.6,.4);                      /* roof */
+  /* canvas + controls */
+  R.domElement.setAttribute('aria-label','3D model of the Arab Open University building, drag to rotate');R.domElement.tabIndex=0;
   box.innerHTML='';box.appendChild(R.domElement);lyr.hidden=false;
-  const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
+  const size=()=>{const w=box.clientWidth,hh=box.clientHeight;if(!w||!hh)return;R.setSize(w,hh,false);C.aspect=w/hh;C.updateProjectionMatrix()};
   const ro3=new ResizeObserver(size);ro3.observe(box);size();
-  let rotY=-.55,tilt=0,vel=reduce?0:.0035,drag=null,t0=performance.now(),vis=true;
+  let rotY=-.35,tilt=0,vel=reduce?0:.0028,drag=null,t0=performance.now(),vis=true;
   const cv=R.domElement;
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,r:rotY,t:tilt};cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener('pointermove',e=>{if(!drag)return;rotY=drag.r+(e.clientX-drag.x)*.008;tilt=Math.max(-.25,Math.min(.35,drag.t+(e.clientY-drag.y)*.004))});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;rotY=drag.r+(e.clientX-drag.x)*.008;tilt=Math.max(-.2,Math.min(.3,drag.t+(e.clientY-drag.y)*.004))});
   const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')rotY-=.15;if(e.key==='ArrowRight')rotY+=.15});
-  lyr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);G[b.dataset.g].visible=on});
+  lyr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g==='replay'){t0=performance.now();return}const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);G[b.dataset.g].visible=on});
   const vio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});vio.observe(box);
   const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
   (function loop(now){requestAnimationFrame(loop);if(!vis)return;
-    const t=(now-t0)/1000,p=reduce?1:ease(t/2.2);
-    floors.forEach((f,i)=>{const k=reduce?1:ease((t-i*.14)/.5);f.visible=k>0;f.scale.set(k||.001,1,k||.001)});
-    cols.forEach(c=>c.scale.y=Math.max(.001,p));
-    glass.scale.y=glE.scale.y=Math.max(.001,reduce?1:ease((t-1.2)/1.2));
-    mep.forEach(m=>m.visible=t>1.6||reduce);
-    const pu=(Math.sin(t*3)+1)/2;clash.scale.setScalar(.8+pu*.4);ring.scale.setScalar(1+pu*.8);ring.material.opacity=1-pu;ring.lookAt(C.position);
+    const t=reduce?99:(now-t0)/1000;
+    for(const a of A){const k=ease((t-a.t)/a.d),o=a.o;o.visible=k>0;
+      if(a.k==='rise')o.scale.y=Math.max(.001,k);
+      else if(a.k==='drop'){o.position.y=a.y+(1-k)*3}
+      else o.material.opacity=a.op*k}
+    const pu=(Math.sin(now/330)+1)/2;clash.visible=ring.visible=t>3;clash.scale.setScalar(.8+pu*.4);ring.scale.setScalar(1+pu*.9);ring.material.opacity=1-pu;ring.lookAt(C.position);
     if(!drag)rotY+=vel;B.rotation.y=rotY;B.rotation.x=tilt*.5;
     R.render(S,C)})(t0);
 }
