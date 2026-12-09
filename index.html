@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering & BIM Consultancy</title>
+<meta name="claude:search" content="A bilingual English and Arabic corporate website for an engineering consultancy and BIM solutions firm. Visitors browse services, filter a project portfolio, step through a BIM workflow and send a consultation request. It uses deep navy, engineering blue and gold, with isometric BIM building drawings in place of photos. Similar to an architecture or engineering firm homepage.">
+<meta name="description" content="Integrated engineering design, construction solutions and advanced BIM technologies, from concept design to final handover.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, precise, quietly premium — an international consultancy, not a contractor template
+   IDEA: the site behaves like a coordinated BIM model sheet: blueprint grid, layered disciplines, clash-free
+   PICTURE: an isometric tower drawn as a federated model — structure, MEP riser, a resolved clash marker
+   COLOUR and TYPE: brand navy #102A43 dominant, engineering blue #1D5D8F support, gold #C5A15A accent; Manrope + Inter, IBM Plex Sans Arabic
+   LAYOUT: full-bleed navy hero, alternating white / light-gray bands, navy close; content max 1240px */
+:root{color-scheme:light dark;--navy:#102A43;--blue:#1D5D8F;--gold:#C5A15A;--bg:light-dark(#FFFFFF,#0B1E31);--alt:light-dark(#F2F4F7,#102A43);--ink:light-dark(#102A43,#E8EEF4);--mute:light-dark(#52606D,#9FB3C8);--line:light-dark(#D9E0E8,#22415F);--card:light-dark(#FFFFFF,#13304C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
+h1,h2,h3{font-family:Manrope,"IBM Plex Sans Arabic",sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}h3{font-size:20px;font-weight:700}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--alt)}.lead{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:4px;font:600 15px Inter,"IBM Plex Sans Arabic",sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.gold{background:var(--gold);color:var(--navy)}.btn.gold:hover{background:#d6b571}
+.btn.ghost{border-color:rgba(255,255,255,.45);color:#fff;background:none}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.solid{background:var(--blue);color:#fff}.btn.solid:hover{background:var(--navy)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.hd.s{background:rgba(16,42,67,.96);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.hd .wrap{display:flex;align-items:center;gap:20px;height:72px;padding:0 max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 18px Manrope,"IBM Plex Sans Arabic",sans-serif;margin-inline-end:auto}
+.logo svg{flex:none}
+.nav{display:flex;gap:4px}.nav a{color:#D5DEE8;text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 12px;border-radius:4px}
+.nav a:hover,.nav a.on{color:#fff;background:rgba(255,255,255,.08)}
+.lang{min-height:40px;min-width:44px;padding:0 12px;border:1px solid rgba(255,255,255,.35);border-radius:4px;background:none;color:#fff;font:600 14px Inter,"IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.lang:hover{border-color:var(--gold);color:var(--gold)}
+.menu{display:none;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer}
+@media(max-width:1060px){.nav{position:fixed;inset:72px 0 auto;flex-direction:column;background:var(--navy);padding:12px max(5vw,16px) 20px;display:none}.nav.open{display:flex}.nav a{padding:14px 12px}.menu{display:block}.hd .cta{display:none}}
+</style>
+<header class="hd" id="hd"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Home"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 2 31 10v14L17 32 3 24V10z" fill="none" stroke="#C5A15A" stroke-width="2"/><path d="M17 2v30M3 10l14 8 14-8" stroke="#fff" stroke-width="1.5" fill="none"/></svg><span data-i="brand">Axis Engineering</span></a>
+  <nav class="nav" id="nav">
+    <a href="#about" data-i="nAbout">About</a><a href="#services" data-i="nServices">Services</a><a href="#projects" data-i="nProjects">Projects</a><a href="#bim" data-i="nBim">BIM & Innovation</a><a href="#why" data-i="nWhy">Why Us</a><a href="#contact" data-i="nContact">Contact</a>
+  </nav>
+  <a class="btn gold cta" href="#contact" data-i="consult">Request a Consultation</a>
+  <button class="lang" id="lang" aria-label="Switch language">عربي</button>
+  <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:100svh;background:var(--navy);color:#fff;display:flex;align-items:center;overflow:hidden;padding:110px max(5vw,16px) 64px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% 30%;height:80%;background:radial-gradient(closest-side,rgba(29,93,143,.55),transparent);pointer-events:none}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;width:100%;max-width:1240px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:600;font-size:15px;margin-bottom:22px}.kick::before{content:"";width:32px;height:1.5px;background:var(--gold)}
+.hero h1{font-size:clamp(40px,5.6vw,72px);font-weight:800;letter-spacing:-.02em;line-height:1.04}
+[dir=rtl] .hero h1{letter-spacing:0;line-height:1.25}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#C9D6E3;max-width:40ch;margin:22px 0 34px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hfig{position:relative;aspect-ratio:1/1.05;max-height:78svh;width:100%}
+.hfig svg{width:100%;height:100%}
+.chip{position:absolute;background:rgba(16,42,67,.85);border:1px solid rgba(197,161,90,.5);color:#fff;font-size:13px;padding:8px 12px;border-radius:4px;backdrop-filter:blur(4px);white-space:nowrap}
+.chip b{color:var(--gold);font-weight:600;margin-inline-end:6px}
+.c1{top:14%;inset-inline-start:0}.c2{top:46%;inset-inline-end:0}.c3{bottom:8%;inset-inline-start:12%}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.hfig{max-width:480px;margin:0 auto;order:2}}
+@media(max-width:600px){.hero{min-height:auto;padding-top:100px}.chip{font-size:12px;padding:6px 9px}}
+.draw .ln{stroke-dasharray:900;stroke-dashoffset:900;animation:dr 2.4s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes pl{0%{r:8;opacity:.9}100%{r:26;opacity:0}}
+</style>
+<section class="hero" id="home">
+  <div class="hg">
+    <div>
+      <div class="kick" data-i="kick">Engineering Consultancy & BIM Solutions</div>
+      <h1 data-i="h1">Engineering Excellence Through Innovation.</h1>
+      <p data-i="sub">Integrated Engineering Design, Construction Solutions, and Advanced BIM Technologies.</p>
+      <div class="acts">
+        <a class="btn gold" href="#services" data-i="b1">Explore Our Services</a>
+        <a class="btn ghost" href="#projects" data-i="b2">View Our Projects</a>
+        <a class="btn ghost" href="#contact" data-i="b3">Contact Us</a>
+      </div>
+    </div>
+    <div class="hfig" aria-label="Isometric BIM model of a building">
+      <div id="heroSvg" style="width:100%;height:100%"></div>
+      <div class="chip c1"><b>LOD 400</b><span data-i="ch1">Federated model</span></div>
+      <div class="chip c2"><b>0</b><span data-i="ch2">Open clashes</span></div>
+      <div class="chip c3"><b>4D</b><span data-i="ch3">Sequencing linked</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.vm{display:grid;gap:16px}
+.vm div{background:var(--alt);border-inline-start:3px solid var(--gold);padding:22px 24px}
+.vm h3{font-size:17px;margin-bottom:6px}.vm p{margin:0;color:var(--mute)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.vals div{background:var(--bg);padding:24px}.vals svg{color:var(--blue);margin-bottom:12px}.vals h3{font-size:16px}.vals p{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
+@media(max-width:860px){.ab{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="wrap">
+  <div class="ab rv">
+    <div>
+      <h2 data-i="abT">One integrated team, from first sketch to final handover.</h2>
+      <p class="lead" data-i="abP1">We are an engineering consultancy combining multidisciplinary design, construction execution, project management and Building Information Modeling. Our engineers apply international standards and digital workflows to deliver projects that are accurate, coordinated and buildable.</p>
+      <p class="lead" data-i="abP2">Every project runs on a single coordinated model, so design decisions, quantities and site work stay aligned through the whole lifecycle.</p>
+    </div>
+    <div class="vm">
+      <div><h3 data-i="visT">Vision</h3><p data-i="visP">To be a leading regional reference for integrated engineering and digital construction.</p></div>
+      <div><h3 data-i="misT">Mission</h3><p data-i="misP">To deliver precise, coordinated and cost-effective engineering solutions through technical expertise and advanced BIM technology.</p></div>
+      <div><h3 data-i="valT">Values</h3><p data-i="valP">Integrity, precision, collaboration and continuous improvement.</p></div>
+    </div>
+  </div>
+  <div class="vals rv" id="vals"></div>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tab{display:flex;align-items:center;gap:14px;text-align:start;padding:16px 18px;min-height:56px;background:var(--card);border:1px solid var(--line);border-radius:4px;color:var(--ink);font:600 16px Manrope,"IBM Plex Sans Arabic",sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.tab small{font:600 12px Inter;color:var(--gold);min-width:22px}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(24px,3vw,40px)}
+.panel p{color:var(--mute);margin:10px 0 26px;max-width:60ch}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.items li{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;background:var(--alt);border-radius:4px;font-size:15px;font-weight:500}
+.items li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border:2px solid var(--gold);transform:rotate(45deg)}
+@media(max-width:860px){.svc{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory}.tab{flex:none;scroll-snap-align:start}}
+</style>
+<section class="band alt" id="services"><div class="wrap">
+  <div class="rv"><h2 data-i="svT">Services across the entire project lifecycle</h2>
+  <p class="lead" data-i="svP">Four integrated service lines, delivered by one coordinated team under a single model.</p></div>
+  <div class="svc rv">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="panel" role="tabpanel" id="panel"></div>
+  </div>
+</div></section>
+
+<style>
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.flt button{min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:40px;background:var(--bg);color:var(--ink);font:500 14px Inter,"IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:32px}
+.pc{display:flex;flex-direction:column;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;color:inherit;font:inherit;padding:0;transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(16,42,67,.45)}
+.pv{position:relative;aspect-ratio:16/11;background:var(--navy);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px}
+.pv svg{position:absolute;inset:6% 0 0;width:100%;height:94%}
+.st{position:absolute;top:14px;inset-inline-start:14px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:3px;background:var(--gold);color:var(--navy)}
+.st.on{background:#fff}
+.pb{padding:20px 22px 24px}.pb small{color:var(--blue);font-weight:600;font-size:13px}
+[data-theme=dark] .pb small{color:#7FB2DC}
+.pb h3{margin:6px 0 6px}.pb p{margin:0;color:var(--mute);font-size:14.5px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line)}
+dialog{border:0;padding:0;border-radius:6px;max-width:min(860px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(9,22,36,.7)}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.dg .pv{aspect-ratio:auto;min-height:280px}
+.dd{padding:28px 30px 30px;max-height:84vh;overflow:auto}
+.dd h3{font-size:26px;margin:6px 0 4px}.dd .loc{color:var(--mute);font-size:14px}
+.dd h4{font:700 13px Inter,"IBM Plex Sans Arabic";color:var(--gold);margin:20px 0 6px}
+.dd p{margin:0;font-size:15px}.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;padding:4px 10px;background:var(--alt);border-radius:3px}
+.x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--navy);font-size:22px;cursor:pointer;z-index:2}
+@media(max-width:700px){.dg{grid-template-columns:1fr}.dg .pv{min-height:200px}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <div class="ph rv"><div><h2 data-i="prT">Selected projects</h2><p class="lead" data-i="prP">Completed and ongoing work across sectors, each delivered on a coordinated BIM model.</p></div></div>
+  <div class="flt" id="flt" role="group" aria-label="Filter projects"></div>
+  <div class="pg" id="pg"></div>
+  <p class="note" data-i="sample">Sample projects for layout — replace with your own portfolio before launch.</p>
+</div></section>
+<dialog id="dlg"><button class="x" id="dx" aria-label="Close">×</button><div class="dg" id="dgc"></div></dialog>
+
+<style>
+.bim{background:var(--navy);color:#fff}
+.bim .lead{color:#B8C7D6}
+.bg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);margin-top:44px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;inset-block:22px;inset-inline-start:21px;width:1.5px;background:rgba(255,255,255,.15)}
+.steps button{position:relative;display:flex;gap:16px;align-items:center;width:100%;text-align:start;background:none;border:0;color:#B8C7D6;font:600 16px Manrope,"IBM Plex Sans Arabic",sans-serif;padding:9px 0;cursor:pointer;min-height:48px}
+.steps button i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:var(--navy);font:600 14px Inter;font-style:normal;transition:all .25s}
+.steps button[aria-current=true]{color:#fff}.steps button[aria-current=true] i{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.stage{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:6px;overflow:hidden}
+.stage .fig{position:relative;aspect-ratio:4/3;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px}
+.stage .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.sd{padding:22px 26px 26px;border-top:1px solid rgba(255,255,255,.1)}
+.sd h3{color:var(--gold);font-size:20px}.sd p{margin:8px 0 0;color:#C9D6E3}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:56px}
+.dims div{padding:20px;border:1px solid rgba(255,255,255,.14);border-radius:4px}
+.dims b{font:800 30px Manrope;color:var(--gold)}.dims p{margin:6px 0 0;font-size:14.5px;color:#C9D6E3}
+@media(max-width:860px){.bg{grid-template-columns:1fr}}
+</style>
+<section class="band bim" id="bim"><div class="wrap">
+  <div class="rv"><h2 data-i="bmT">BIM technology at the core of every project</h2>
+  <p class="lead" data-i="bmP">From conceptual massing to an as-built model for facility management, one coordinated digital workflow removes conflicts before they reach site.</p></div>
+  <div class="bg rv">
+    <ol class="steps" id="steps"></ol>
+    <div class="stage"><div class="fig" id="stageFig"></div><div class="sd" id="sd"></div></div>
+  </div>
+  <div class="dims rv" id="dims"></div>
+</div></section>
+
+<style>
+.wy{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+.wy div{background:var(--bg);padding:28px 26px;transition:background .25s}
+.wy div:hover{background:var(--alt)}
+.wy svg{color:var(--gold)}.wy h3{font-size:18px;margin:14px 0 8px}.wy p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="why"><div class="wrap">
+  <div class="rv"><h2 data-i="wyT">Why clients choose us</h2><p class="lead" data-i="wyP">Integrated delivery means fewer interfaces, fewer surprises and better control of cost and time.</p></div>
+  <div class="wy rv" id="wy"></div>
+</div></section>
+
+<style>
+.stats{background:var(--blue);color:#fff}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sg b{display:block;font:800 clamp(40px,5vw,60px)/1 Manrope;color:#fff}
+.sg span{display:block;margin-top:10px;color:#D3E2F0;font-size:15px}
+.sg div{border-inline-start:2px solid var(--gold);padding-inline-start:20px}
+.stats .note{color:#BFD3E6}
+@media(max-width:760px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band stats"><div class="wrap">
+  <div class="sg" id="sg"></div>
+  <p class="note" data-i="sampleS">Sample figures — replace with your company's verified numbers.</p>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:44px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,3vw,36px)}
+.f{display:flex;flex-direction:column;gap:6px}.f.w{grid-column:1/-1}
+label{font-size:14px;font-weight:600}
+input,select,textarea{font:16px Inter,"IBM Plex Sans Arabic",sans-serif;padding:12px 14px;min-height:48px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+textarea{min-height:130px;resize:vertical}
+.err{color:#C0392B;font-size:13px;min-height:0}[data-theme=dark] .err{color:#FF8A7A}
+.ok{grid-column:1/-1;background:var(--alt);border-inline-start:3px solid var(--gold);padding:16px 18px;font-size:15px}
+.ok a{color:var(--blue);font-weight:600}
+.info{display:grid;gap:18px}
+.ir{display:flex;gap:14px;align-items:flex-start}.ir svg{flex:none;color:var(--gold);margin-top:3px}
+.ir b{display:block;font-size:14px}.ir span,.ir a{color:var(--mute);font-size:15px;text-decoration:none}
+.map{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:#E6ECF2;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map a{position:absolute;bottom:12px;inset-inline-end:12px;font-size:14px;min-height:40px}
+.soc{display:flex;gap:10px}.soc a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;color:var(--ink)}
+.soc a:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="contact"><div class="wrap">
+  <div class="rv"><h2 data-i="ctT">Request a consultation</h2><p class="lead" data-i="ctP">Tell us about your project and our engineering team will get back to you within two working days.</p></div>
+  <div class="ct">
+    <form id="form" novalidate>
+      <div class="f"><label for="fn" data-i="fName">Full name</label><input id="fn" name="name" autocomplete="name" required><span class="err" id="e-fn"></span></div>
+      <div class="f"><label for="fe" data-i="fEmail">Email</label><input id="fe" name="email" type="email" autocomplete="email" required><span class="err" id="e-fe"></span></div>
+      <div class="f"><label for="fp" data-i="fPhone">Phone</label><input id="fp" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="f"><label for="fs" data-i="fSvc">Service of interest</label><select id="fs" name="service"></select></div>
+      <div class="f w"><label for="fm" data-i="fMsg">Project details</label><textarea id="fm" name="message" required></textarea><span class="err" id="e-fm"></span></div>
+      <div class="f w"><button class="btn solid" type="submit" data-i="fSend" style="justify-self:start">Send request</button></div>
+      <div id="okb" hidden class="ok"></div>
+    </form>
+    <div class="info">
+      <div class="ir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><b data-i="iEmail">Email</b><a href="mailto:info@example.com">info@example.com</a></div></div>
+      <div class="ir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b data-i="iPhone">Phone</b><a href="tel:+20200000000" dir="ltr">+20 2 0000 0000</a></div></div>
+      <div class="ir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b data-i="iOffice">Office</b><span data-i="addr">Office address, Cairo, Egypt</span></div></div>
+      <div class="map"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#E3E9EF"/><path d="M-10 170 C80 150 140 190 220 160 S360 120 420 140" stroke="#B9D3EA" stroke-width="22" fill="none"/><g stroke="#fff" stroke-width="7"><path d="M0 60h400M0 120h400M60 0v250M180 0v250M300 0v250M0 215h400"/></g><g stroke="#fff" stroke-width="3"><path d="M0 90h400M120 0v250M240 0v250M360 0v250M0 30h400"/></g><g fill="#D5DDE5"><rect x="66" y="66" width="48" height="48"/><rect x="186" y="66" width="48" height="48"/><rect x="246" y="66" width="48" height="20"/><rect x="306" y="36" width="48" height="48"/><rect x="126" y="36" width="48" height="20"/></g><circle cx="210" cy="118" r="16" fill="#C5A15A" opacity=".25"/><path d="M210 92a14 14 0 0 1 14 14c0 11-14 24-14 24s-14-13-14-24a14 14 0 0 1 14-14z" fill="#102A43"/><circle cx="210" cy="106" r="5" fill="#C5A15A"/></svg><a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Cairo+Egypt" data-i="mapBtn">Open in Google Maps</a></div>
+      <div class="soc">
+        <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.2 2.4 4.2 5.5V20h-3.5v-5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10.5 3.9 10.5 6.4V8H8v3.3h2.5V22H14V11.3h2.7L17 8z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2-2C18.2 5.7 12 5.7 12 5.7s-6.2 0-8 .5a3 3 0 0 0-2 2A31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2 2c1.8.5 8 .5 8 .5s6.2 0 8-.5a3 3 0 0 0 2-2 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8M10 15V9l5.2 3z"/></svg></a>
+      </div>
+      <p class="note" data-i="sampleC">Contact details, address and social links are placeholders.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ft{background:#0B1E31;color:#9FB3C8;padding:56px max(5vw,16px) 28px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;max-width:1240px;margin:0 auto}
+.ft h4{color:#fff;font:700 15px Manrope,"IBM Plex Sans Arabic";margin:0 0 14px}
+.ft a{display:block;color:#9FB3C8;text-decoration:none;font-size:14.5px;padding:4px 0}.ft a:hover{color:var(--gold)}
+.ft p{font-size:14.5px;max-width:36ch}
+.fb{max-width:1240px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="ft">
+  <div class="fg">
+    <div><a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 34 34"><path d="M17 2 31 10v14L17 32 3 24V10z" fill="none" stroke="#C5A15A" stroke-width="2"/><path d="M17 2v30M3 10l14 8 14-8" stroke="#fff" stroke-width="1.5" fill="none"/></svg><span data-i="brand">Axis Engineering</span></a><p data-i="ftP">Integrated engineering design, construction and BIM solutions — from concept to handover.</p></div>
+    <div><h4 data-i="nServices">Services</h4><a href="#services" data-i="s0">Engineering Design</a><a href="#services" data-i="s1">BIM Services</a><a href="#services" data-i="s2">Construction & Execution</a><a href="#services" data-i="s3">Project Management</a></div>
+    <div><h4 data-i="ftCo">Company</h4><a href="#about" data-i="nAbout">About</a><a href="#projects" data-i="nProjects">Projects</a><a href="#bim" data-i="nBim">BIM & Innovation</a><a href="#why" data-i="nWhy">Why Us</a></div>
+    <div><h4 data-i="nContact">Contact</h4><a href="mailto:info@example.com">info@example.com</a><a href="tel:+20200000000" dir="ltr">+20 2 0000 0000</a><a href="#contact" data-i="consult">Request a Consultation</a></div>
+  </div>
+  <div class="fb">© <span id="yr"></span> <span data-i="brand">Axis Engineering</span>. <span data-i="rights">All rights reserved.</span></div>
+</footer>
+
+<script>
+{
+const T={en:{},ar:{brand:"أكسيس للهندسة",nAbout:"من نحن",nServices:"خدماتنا",nProjects:"مشروعاتنا",nBim:"BIM والابتكار",nWhy:"لماذا نحن",nContact:"تواصل معنا",consult:"اطلب استشارة",
+kick:"استشارات هندسية وحلول BIM",h1:"التميّز الهندسي من خلال الابتكار.",sub:"تصميم هندسي متكامل، وحلول تنفيذ، وتقنيات BIM متقدمة.",b1:"استكشف خدماتنا",b2:"شاهد مشروعاتنا",b3:"تواصل معنا",ch1:"نموذج موحّد",ch2:"تعارضات مفتوحة",ch3:"ربط تسلسل التنفيذ",
+abT:"فريق واحد متكامل، من الفكرة الأولى حتى التسليم النهائي.",abP1:"نحن مكتب استشارات هندسية يجمع بين التصميم متعدد التخصصات، وتنفيذ المشروعات، وإدارة المشروعات، ونمذجة معلومات البناء (BIM). يطبّق مهندسونا المعايير الدولية وسير العمل الرقمي لتسليم مشروعات دقيقة ومنسّقة وقابلة للتنفيذ.",abP2:"يعمل كل مشروع على نموذج منسّق واحد، لتبقى قرارات التصميم والكميات وأعمال الموقع متوافقة طوال دورة حياة المشروع.",
+visT:"الرؤية",visP:"أن نكون مرجعًا إقليميًا رائدًا في الهندسة المتكاملة والتشييد الرقمي.",misT:"الرسالة",misP:"تقديم حلول هندسية دقيقة ومنسّقة وفعّالة التكلفة من خلال الخبرة الفنية وتقنيات BIM المتقدمة.",valT:"القيم",valP:"النزاهة، والدقة، والتعاون، والتحسين المستمر.",
+svT:"خدمات تغطي دورة حياة المشروع بالكامل",svP:"أربعة محاور خدمية متكاملة يقدّمها فريق واحد منسّق على نموذج واحد.",
+prT:"مشروعات مختارة",prP:"أعمال منجزة وجارية في قطاعات متعددة، نُفّذ كل منها على نموذج BIM منسّق.",sample:"مشروعات نموذجية لعرض التصميم — استبدلها بأعمالكم الفعلية قبل الإطلاق.",
+bmT:"تقنيات BIM في قلب كل مشروع",bmP:"من الكتل المبدئية إلى نموذج As-Built لإدارة المرافق، يزيل سير عمل رقمي منسّق واحد التعارضات قبل وصولها إلى الموقع.",
+wyT:"لماذا يختارنا عملاؤنا",wyP:"التنفيذ المتكامل يعني واجهات أقل، ومفاجآت أقل، وتحكمًا أفضل في التكلفة والوقت.",sampleS:"أرقام نموذجية — استبدلها بأرقام شركتكم الموثّقة.",
+ctT:"اطلب استشارة",ctP:"أخبرنا عن مشروعك وسيتواصل معك فريقنا الهندسي خلال يومي عمل.",fName:"الاسم بالكامل",fEmail:"البريد الإلكتروني",fPhone:"رقم الهاتف",fSvc:"الخدمة المطلوبة",fMsg:"تفاصيل المشروع",fSend:"إرسال الطلب",
+iEmail:"البريد الإلكتروني",iPhone:"الهاتف",iOffice:"المكتب",addr:"عنوان المكتب، القاهرة، مصر",mapBtn:"افتح في خرائط Google",sampleC:"بيانات التواصل والعنوان وروابط التواصل الاجتماعي بيانات مؤقتة.",
+ftP:"حلول متكاملة في التصميم الهندسي والتنفيذ وBIM — من الفكرة إلى التسليم.",ftCo:"الشركة",rights:"جميع الحقوق محفوظة.",s0:"التصميم الهندسي",s1:"خدمات BIM",s2:"التشييد والتنفيذ",s3:"إدارة المشروعات"}};
+document.querySelectorAll('[data-i]').forEach(e=>{T.en[e.dataset.i]=e.textContent});
+const L=(en,ar)=>({en,ar});
+const SV=[
+{t:L("Engineering Design","التصميم الهندسي"),d:L("Multidisciplinary design to international codes, coordinated from day one.","تصميم متعدد التخصصات وفق الأكواد الدولية، منسّق من اليوم الأول."),i:[L("Architectural Design","التصميم المعماري"),L("Structural Design","التصميم الإنشائي"),L("Mechanical Design (HVAC, Plumbing, Fire Fighting)","التصميم الميكانيكي (التكييف، الصحي، مكافحة الحريق)"),L("Electrical Design","التصميم الكهربائي"),L("Infrastructure Design","تصميم البنية التحتية"),L("Multidisciplinary Engineering Coordination","التنسيق الهندسي متعدد التخصصات")]},
+{t:L("BIM Services","خدمات BIM"),d:L("Information-rich models that drive coordination, quantities, scheduling and operations.","نماذج غنية بالمعلومات تقود التنسيق والكميات والجدولة والتشغيل."),i:[L("BIM Modeling (LOD 100–LOD 500)","نمذجة BIM (LOD 100–LOD 500)"),L("Architectural, Structural and MEP Modeling","النمذجة المعمارية والإنشائية والكهروميكانيكية"),L("BIM Coordination","تنسيق BIM"),L("Clash Detection and Resolution","كشف التعارضات وحلها"),L("4D BIM – Construction Sequencing","BIM رباعي الأبعاد – تسلسل التنفيذ"),L("5D BIM – Cost Estimation and Quantity Takeoff","BIM خماسي الأبعاد – تقدير التكلفة وحصر الكميات"),L("6D BIM – Sustainability and Facility Management","BIM سداسي الأبعاد – الاستدامة وإدارة المرافق"),L("Shop Drawings and As-Built Models","الرسومات التنفيذية ونماذج As-Built"),L("BIM Execution Plans (BEP)","خطط تنفيذ BIM (BEP)"),L("BIM Management and Consultancy","إدارة BIM والاستشارات")]},
+{t:L("Construction & Execution","التشييد والتنفيذ"),d:L("On-site expertise that turns coordinated designs into quality-built projects.","خبرة ميدانية تحوّل التصميمات المنسّقة إلى مشروعات منفّذة بجودة عالية."),i:[L("Construction Management","إدارة التشييد"),L("Site Supervision","الإشراف على الموقع"),L("Technical Office Services","خدمات المكتب الفني"),L("Quantity Surveying and BOQ","حصر الكميات وجداول الكميات BOQ"),L("Quality Control and Quality Assurance","ضبط الجودة وتأكيدها"),L("Project Planning and Scheduling","تخطيط المشروعات وجدولتها"),L("Construction Documentation","التوثيق الإنشائي")]},
+{t:L("Project Management","إدارة المشروعات"),d:L("Disciplined control of scope, cost, time and risk on behalf of the client.","تحكم منضبط في النطاق والتكلفة والوقت والمخاطر نيابة عن العميل."),i:[L("Project Planning and Control","تخطيط المشروعات والتحكم بها"),L("Cost Management","إدارة التكاليف"),L("Risk Management","إدارة المخاطر"),L("Contract Administration","إدارة العقود"),L("Coordination Between Project Stakeholders","التنسيق بين أطراف المشروع")]}];
+const VAL=[[L("Engineering innovation","الابتكار الهندسي"),L("New methods and tools applied where they add value.","تطبيق أساليب وأدوات جديدة حيث تضيف قيمة.")],[L("Technical excellence","التميّز الفني"),L("Senior engineers in every discipline.","مهندسون ذوو خبرة في كل تخصص.")],[L("Quality assurance","ضمان الجودة"),L("Documented QA/QC at every stage.","إجراءات موثّقة لضبط الجودة في كل مرحلة.")],[L("Efficient delivery","كفاءة التسليم"),L("Clear plans, tracked milestones.","خطط واضحة ومراحل متابَعة.")],[L("Digital transformation","التحول الرقمي"),L("Data-driven construction, end to end.","تشييد قائم على البيانات من البداية للنهاية.")]];
+const CAT={all:L("All","الكل"),com:L("Commercial","تجاري"),res:L("Residential","سكني"),hc:L("Healthcare","رعاية صحية"),inf:L("Infrastructure","بنية تحتية"),ind:L("Industrial","صناعي"),edu:L("Education","تعليمي")};
+const PR=[
+{c:"com",f:11,on:0,n:L("Riverside Business Tower","برج ريفرسايد للأعمال"),loc:L("New Cairo, Egypt","القاهرة الجديدة، مصر"),d:L("A 32-storey office tower with a three-level podium and basement parking.","برج إداري من 32 طابقًا مع منصة من ثلاثة مستويات وجراج سفلي."),s:L("Full design, BIM coordination, construction supervision.","التصميم الكامل، وتنسيق BIM، والإشراف على التنفيذ."),dsc:["Arch","Struct","MEP","Fire"],b:L("LOD 400 federated model, weekly clash detection, 4D sequencing of the core.","نموذج موحّد LOD 400، كشف تعارضات أسبوعي، وتسلسل رباعي الأبعاد للقلب الخرساني.")},
+{c:"hc",f:6,on:1,n:L("Central General Hospital","مستشفى سنترال العام"),loc:L("6th of October City, Egypt","مدينة 6 أكتوبر، مصر"),d:L("A 300-bed hospital with operating theatres, ICU and central plant.","مستشفى بسعة 300 سرير يضم غرف عمليات ورعاية مركزة ومحطة مركزية."),s:L("MEP design, BIM modeling, technical office.","التصميم الكهروميكانيكي، ونمذجة BIM، والمكتب الفني."),dsc:["MEP","Medical gases","Elec"],b:L("Dense MEP coordination in ceiling voids; 5D quantities for procurement.","تنسيق كثيف للأعمال الكهروميكانيكية في الأسقف؛ كميات خماسية الأبعاد للمشتريات.")},
+{c:"res",f:8,on:0,n:L("Palm Gardens Residences","مساكن بالم جاردنز"),loc:L("Sheikh Zayed, Egypt","الشيخ زايد، مصر"),d:L("A gated community of mid-rise residential blocks and landscaped courts.","مجمّع سكني مغلق من مبانٍ متوسطة الارتفاع وساحات منسّقة."),s:L("Architectural and structural design, BOQ, site supervision.","التصميم المعماري والإنشائي، وجداول الكميات، والإشراف على الموقع."),dsc:["Arch","Struct","Infra"],b:L("Typical-floor families reused across blocks; quantity takeoff from model.","عائلات أدوار متكررة عبر المباني؛ حصر الكميات من النموذج.")},
+{c:"inf",f:2,on:1,n:L("Ring Road Interchange","تقاطع الطريق الدائري"),loc:L("Greater Cairo, Egypt","القاهرة الكبرى، مصر"),d:L("A multi-level road interchange with utility diversions.","تقاطع طرق متعدد المستويات مع تحويل المرافق."),s:L("Infrastructure design, project management.","تصميم البنية التحتية، وإدارة المشروع."),dsc:["Civil","Struct","Utilities"],b:L("Civil 3D corridor models linked to 4D traffic-staging plans.","نماذج محاور Civil 3D مرتبطة بخطط تحويلات المرور رباعية الأبعاد.")},
+{c:"ind",f:3,on:0,n:L("Logistics & Production Hub","مركز لوجستي وإنتاجي"),loc:L("10th of Ramadan, Egypt","العاشر من رمضان، مصر"),d:L("A steel-framed production facility with high-bay warehousing.","منشأة إنتاج بهيكل معدني ومخازن عالية الارتفاع."),s:L("Structural steel design, shop drawings, QA/QC.","تصميم المنشآت المعدنية، والرسومات التنفيذية، وضبط الجودة."),dsc:["Steel","MEP","Fire"],b:L("LOD 500 as-built model handed over for facility management.","تسليم نموذج As-Built بمستوى LOD 500 لإدارة المرافق.")},
+{c:"edu",f:5,on:1,n:L("International School Campus","حرم مدرسة دولية"),loc:L("New Administrative Capital, Egypt","العاصمة الإدارية الجديدة، مصر"),d:L("Classroom blocks, sports hall and auditorium on a single campus.","مبانٍ دراسية وصالة رياضية ومسرح ضمن حرم واحد."),s:L("Full design, BEP preparation, construction management.","التصميم الكامل، وإعداد خطة تنفيذ BIM، وإدارة التشييد."),dsc:["Arch","Struct","MEP","Landscape"],b:L("BEP to ISO 19650; common data environment shared with contractor.","خطة BEP وفق ISO 19650؛ بيئة بيانات مشتركة مع المقاول.")}];
+const WF=[[L("Conceptual Design","التصميم المبدئي"),L("Massing studies and early options tested against brief, cost and site.","دراسات الكتل والبدائل المبكرة مقارنةً بالمتطلبات والتكلفة والموقع.")],[L("Multidisciplinary BIM Modeling","نمذجة BIM متعددة التخصصات"),L("Architecture, structure and MEP modeled in parallel to agreed LOD.","نمذجة المعماري والإنشائي والكهروميكانيكي بالتوازي وفق مستوى التفاصيل المتفق عليه.")],[L("Model Coordination","تنسيق النماذج"),L("Discipline models federated and reviewed in regular coordination meetings.","دمج نماذج التخصصات ومراجعتها في اجتماعات تنسيق دورية.")],[L("Clash Detection","كشف التعارضات"),L("Automated clash tests; every issue assigned, tracked and resolved.","اختبارات تعارض آلية؛ كل مشكلة تُسند وتُتابع وتُحل.")],[L("Construction Documentation","التوثيق الإنشائي"),L("Drawings, schedules and quantities extracted directly from the model.","استخراج الرسومات والجداول والكميات مباشرة من النموذج.")],[L("Construction Execution","التنفيذ"),L("4D sequencing and model-based site supervision keep work on plan.","التسلسل رباعي الأبعاد والإشراف المبني على النموذج يحافظان على الخطة.")],[L("As-Built Model & Handover","نموذج As-Built والتسليم"),L("A verified as-built model delivered for operation and maintenance.","تسليم نموذج As-Built موثّق للتشغيل والصيانة.")]];
+const DIM=[["3D",L("Coordinated geometry","هندسة منسّقة")],["4D",L("Time & sequencing","الزمن والتسلسل")],["5D",L("Cost & quantities","التكلفة والكميات")],["6D",L("Sustainability & FM","الاستدامة وإدارة المرافق")]];
+const WY=[[L("Integrated Engineering Solutions","حلول هندسية متكاملة"),L("Design, BIM, construction and PM under one accountable team.","التصميم وBIM والتنفيذ وإدارة المشروعات تحت مسؤولية فريق واحد.")],[L("Advanced BIM Technology","تقنيات BIM متقدمة"),L("Coordinated models from LOD 100 to LOD 500.","نماذج منسّقة من LOD 100 إلى LOD 500.")],[L("Multidisciplinary Expertise","خبرة متعددة التخصصات"),L("Architects and engineers working side by side.","معماريون ومهندسون يعملون جنبًا إلى جنب.")],[L("Improved Design Accuracy","دقة أعلى في التصميم"),L("Errors caught in the model, not on site.","اكتشاف الأخطاء في النموذج لا في الموقع.")],[L("Reduced Construction Conflicts","تقليل التعارضات أثناء التنفيذ"),L("Clashes resolved before fabrication and installation.","حل التعارضات قبل التصنيع والتركيب.")],[L("Optimized Project Costs","تحسين تكاليف المشروع"),L("Model-based quantities support tighter budgets.","كميات مستخرجة من النموذج تدعم ميزانيات أدق.")],[L("Commitment to Quality and Deadlines","الالتزام بالجودة والمواعيد"),L("Tracked milestones and documented QA/QC.","مراحل متابَعة وضبط جودة موثّق.")]];
+const ST=[[350,"+",L("Projects delivered","مشروع منجز")],[25,"",L("Years of experience","عامًا من الخبرة")],[120,"+",L("Engineers & BIM specialists","مهندس ومتخصص BIM")],[8,"",L("Countries served","دول")]];
+const IC=['<path d="M12 3v4M5 8l3 3M19 8l-3 3M4 15h16M7 21h10"/><circle cx="12" cy="13" r="2"/>','<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/>','<path d="M4 12l5 5L20 6"/>','<path d="M3 12h4l3-8 4 16 3-8h4"/>','<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>','<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'];
+const ic=k=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k%IC.length]}</svg>`;
+
+/* isometric building, step = which BIM layers show (0..7) */
+function iso(f,o={}){
+  const st=o.step??7,b=470,s=Math.min(36,300/f),t=b-s*f,X=[110,260,410];let fl='',gr='';
+  for(let i=0;i<=f;i++){const y=b-s*i;fl+=`<polyline class="ln" points="110,${y} 260,${y+75} 410,${y}"/>`}
+  for(let k=-3;k<=3;k++){gr+=`<line x1="${260+k*50-200}" y1="${545+k*25-100}" x2="${260+k*50+100}" y2="${545+k*25+50}"/><line x1="${260+k*50+200}" y1="${545-k*25-100}" x2="${260+k*50-100}" y2="${545-k*25+50}"/>`}
+  const sol=st>=1,mep=st>=1,cl=st===3,ok=st>=4,doc=st===4,ex=st===5;
+  const exF=ex?Math.ceil(f*.6):f,te=b-s*exF;
+  return `<svg viewBox="0 0 520 620" fill="none" stroke-linecap="round" aria-hidden="true">
+  <defs><linearGradient id="lf${o.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B6FA6" stop-opacity=".55"/><stop offset="1" stop-color="#1D5D8F" stop-opacity=".25"/></linearGradient><linearGradient id="rf${o.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D5D8F" stop-opacity=".8"/><stop offset="1" stop-color="#102A43" stop-opacity=".6"/></linearGradient></defs>
+  <g stroke="rgba(255,255,255,.08)">${gr}</g>
+  <polygon points="260,${b+75+40} 470,${b+10} 260,${b-95} 50,${b+10}" fill="rgba(0,0,0,.25)" stroke="none"/>
+  ${st===0?`<polygon points="110,${t} 260,${t+75} 260,${b+75} 110,${b}" stroke="#C5A15A" stroke-dasharray="6 6" stroke-width="1.5"/><polygon points="260,${t+75} 410,${t} 410,${b} 260,${b+75}" stroke="#C5A15A" stroke-dasharray="6 6" stroke-width="1.5"/><polygon points="110,${t} 260,${t-75} 410,${t} 260,${t+75}" stroke="#C5A15A" stroke-dasharray="6 6" stroke-width="1.5"/>`:`
+  <polygon points="110,${te} 260,${te+75} 260,${b+75} 110,${b}" fill="url(#lf${o.id})"/>
+  <polygon points="260,${te+75} 410,${te} 410,${b} 260,${b+75}" fill="url(#rf${o.id})"/>
+  <polygon points="110,${te} 260,${te-75} 410,${te} 260,${te+75}" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/>
+  ${ex?`<polygon points="110,${t} 260,${t+75} 260,${te+75} 110,${te}" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5"/><polygon points="260,${t+75} 410,${t} 410,${te} 260,${te+75}" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5"/><line x1="440" y1="${te-90}" x2="440" y2="${te+20}" stroke="#C5A15A" stroke-width="3"/><line x1="440" y1="${te-90}" x2="330" y2="${te-90}" stroke="#C5A15A" stroke-width="3"/><line x1="350" y1="${te-90}" x2="350" y2="${te-40}" stroke="#C5A15A"/>`:''}
+  <g stroke="rgba(255,255,255,.55)" stroke-width="1">${fl.split('<polyline').slice(0,exF+2).join('<polyline')}</g>
+  <g stroke="rgba(255,255,255,.8)" stroke-width="1.6"><line class="ln" x1="110" y1="${te}" x2="110" y2="${b}"/><line class="ln" x1="260" y1="${te+75}" x2="260" y2="${b+75}"/><line class="ln" x1="410" y1="${te}" x2="410" y2="${b}"/></g>
+  ${st>=2&&!ex?`<g stroke-width="2.4"><line class="ln" x1="335" y1="${te+37.5+6}" x2="335" y2="${b+37.5}" stroke="#C5A15A"/><line class="ln" x1="365" y1="${te+22.5+6}" x2="365" y2="${b+22.5}" stroke="#7FD1E8"/><polyline class="ln" points="128,${te+s*2+16} 245,${te+s*2+75}" stroke="#7FD1E8"/><polyline class="ln" points="128,${te+s*4+16} 245,${te+s*4+75}" stroke="#C5A15A"/></g>`:''}
+  ${cl?`<circle cx="335" cy="${te+37.5+s*2}" r="10" fill="#E5484D"/><circle cx="335" cy="${te+37.5+s*2}" r="10" stroke="#E5484D" style="animation:pl 1.6s infinite"/>`:''}
+  ${ok&&!ex?`<circle cx="335" cy="${te+37.5+s*2}" r="9" fill="#C5A15A"/><path d="M330 ${te+37.5+s*2}l4 4 7-8" stroke="#102A43" stroke-width="2.2"/>`:''}
+  ${doc?`<g stroke="rgba(255,255,255,.75)" stroke-width="1"><line x1="80" y1="${te}" x2="80" y2="${b}"/><line x1="74" y1="${te}" x2="86" y2="${te}"/><line x1="74" y1="${b}" x2="86" y2="${b}"/></g>`:''}
+  ${st===6?`<polygon points="110,${te} 260,${te+75} 260,${b+75} 110,${b}" stroke="#C5A15A" stroke-width="2.5"/><polygon points="260,${te+75} 410,${te} 410,${b} 260,${b+75}" stroke="#C5A15A" stroke-width="2.5"/><polygon points="110,${te} 260,${te-75} 410,${te} 260,${te+75}" stroke="#C5A15A" stroke-width="2.5"/>`:''}`}
+  </svg>`;
+}
+const H=document.getElementById('heroSvg');H.innerHTML=iso(9,{id:'h'});H.firstElementChild.classList.add('draw');
+
+let lang='en';try{lang=localStorage.getItem('lang')||'en'}catch(e){}
+let tab=0,cat='all',step=3;
+const $=id=>document.getElementById(id),tx=o=>o[lang];
+
+function rVals(){$('vals').innerHTML=VAL.map((v,k)=>`<div>${ic(k)}<h3>${tx(v[0])}</h3><p>${tx(v[1])}</p></div>`).join('')}
+function rTabs(){
+  $('tabs').innerHTML=SV.map((s,k)=>`<button class="tab" role="tab" id="t${k}" aria-selected="${k===tab}"><small>0${k+1}</small>${tx(s.t)}</button>`).join('');
+  const s=SV[tab];$('panel').innerHTML=`<h3 style="font-size:26px">${tx(s.t)}</h3><p>${tx(s.d)}</p><ul class="items">${s.i.map(i=>`<li>${tx(i)}</li>`).join('')}</ul>`;
+  $('fs').innerHTML=SV.map(s=>`<option>${tx(s.t)}</option>`).join('');
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=+b.id.slice(1);rTabs();$('t'+tab).focus()});
+$('tabs').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();tab=(tab+(lang==='ar'&&e.key.includes('Right')||lang==='ar'&&e.key.includes('Left')?-d:d)+SV.length)%SV.length;rTabs();$('t'+tab).focus()});
+
+const stTxt=on=>on?L("Ongoing","جارٍ"):L("Completed","مكتمل");
+function rProj(){
+  $('flt').innerHTML=Object.keys(CAT).map(k=>`<button data-c="${k}" aria-pressed="${k===cat}">${tx(CAT[k])}</button>`).join('');
+  const list=PR.map((p,k)=>({...p,k})).filter(p=>cat==='all'||p.c===cat);
+  $('pg').innerHTML=list.length?list.map(p=>`<button class="pc" data-k="${p.k}"><div class="pv">${iso(p.f,{id:'p'+p.k})}<span class="st ${p.on?'on':''}">${tx(stTxt(p.on))}</span></div><div class="pb"><small>${tx(CAT[p.c])} · ${tx(p.loc)}</small><h3>${tx(p.n)}</h3><p>${tx(p.d)}</p></div></button>`).join(''):`<div class="empty">—</div>`;
+}
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;rProj()});
+const lab={sc:L("Scope of work","نطاق العمل"),ds:L("Engineering disciplines","التخصصات الهندسية"),bi:L("BIM implementation","تطبيق BIM"),de:L("Project description","وصف المشروع")};
+$('pg').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;const p=PR[+b.dataset.k];
+  $('dgc').innerHTML=`<div class="pv">${iso(p.f,{id:'d'})}<span class="st ${p.on?'on':''}">${tx(stTxt(p.on))}</span></div><div class="dd"><small style="color:var(--gold);font-weight:600">${tx(CAT[p.c])}</small><h3>${tx(p.n)}</h3><div class="loc">${tx(p.loc)}</div><h4>${tx(lab.de)}</h4><p>${tx(p.d)}</p><h4>${tx(lab.sc)}</h4><p>${tx(p.s)}</p><h4>${tx(lab.ds)}</h4><div class="tags">${p.dsc.map(x=>`<span>${x}</span>`).join('')}</div><h4>${tx(lab.bi)}</h4><p>${tx(p.b)}</p></div>`;
+  $('dlg').showModal()});
+$('dx').onclick=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+function rSteps(){
+  $('steps').innerHTML=WF.map((w,k)=>`<li><button data-s="${k}" aria-current="${k===step}"><i>${k+1}</i>${tx(w[0])}</button></li>`).join('');
+  $('stageFig').innerHTML=iso(9,{step,id:'s'});
+  $('sd').innerHTML=`<h3>${step+1}. ${tx(WF[step][0])}</h3><p>${tx(WF[step][1])}</p>`;
+}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;step=+b.dataset.s;rSteps()});
+function rRest(){
+  $('dims').innerHTML=DIM.map(d=>`<div><b>${d[0]}</b><p>${tx(d[1])}</p></div>`).join('');
+  $('wy').innerHTML=WY.map((w,k)=>`<div>${ic(k)}<h3>${tx(w[0])}</h3><p>${tx(w[1])}</p></div>`).join('');
+  $('sg').innerHTML=ST.map(s=>`<div><b data-n="${s[0]}">${s[0]}${s[1]}</b><span>${tx(s[2])}</span></div>`).join('');
+}
+function apply(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=T[lang][e.dataset.i];if(v!=null)e.textContent=v});
+  $('lang').textContent=lang==='ar'?'EN':'عربي';
+  document.title=lang==='ar'?'استشارات هندسية وBIM':'Engineering & BIM Consultancy';
+  rVals();rTabs();rProj();rSteps();rRest();
+}
+$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('lang',lang)}catch(e){}apply()};
+apply();
+
+/* header, menu, reveal */
+const hd=$('hd'),onS=()=>hd.classList.toggle('s',scrollY>30);addEventListener('scroll',onS,{passive:true});onS();
+$('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
+$('nav').addEventListener('click',e=>{if(e.target.tagName==='A'){$('nav').classList.remove('open')}});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>secIO.observe(s));
+
+/* contact form */
+const M={req:L("This field is required.","هذا الحقل مطلوب."),em:L("Enter a valid email address.","أدخل بريدًا إلكترونيًا صحيحًا."),
+ok:L("Your request is ready. This preview can't send messages directly — please email it to ","طلبك جاهز. لا يمكن لهذه المعاينة إرسال الرسائل مباشرة — يرجى إرساله إلى "),cp:L("Copy request","نسخ الطلب"),cd:L("Copied","تم النسخ")};
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();let good=true;
+  const chk=(id,bad,msg)=>{$('e-'+id).textContent=bad?tx(msg):'';$(id).setAttribute('aria-invalid',bad);if(bad&&good){$(id).focus();good=false}};
+  chk('fn',!$('fn').value.trim(),M.req);
+  chk('fe',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('fe').value.trim()),$('fe').value.trim()?M.em:M.req);
+  chk('fm',!$('fm').value.trim(),M.req);
+  if(!good)return;
+  const body=`Name: ${$('fn').value}\nEmail: ${$('fe').value}\nPhone: ${$('fp').value}\nService: ${$('fs').value}\n\n${$('fm').value}`;
+  const href='mailto:info@example.com?subject='+encodeURIComponent('Consultation request')+'&body='+encodeURIComponent(body);
+  const ok=$('okb');ok.hidden=false;ok.innerHTML=`${tx(M.ok)}<a href="${href}">info@example.com</a>. <button type="button" class="btn solid" id="cpy" style="margin-top:10px;min-height:40px">${tx(M.cp)}</button>`;
+  $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('cpy').textContent=tx(M.cd)}catch(err){}};
+});
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
