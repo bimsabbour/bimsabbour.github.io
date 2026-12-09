@@ -472,7 +472,7 @@ $('form').addEventListener('submit',e=>{
   $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('cpy').textContent=tx(M.cd)}catch(err){}};
 });
 $('yr').textContent=new Date().getFullYear();
-/* interactive 3D hero: AOU Cairo coordinated BIM model; structure, MEP and envelope assemble, then the envelope fades so MEP shows */
+/* interactive 3D hero: AOU Cairo coordinated BIM model; structure, then MEP, then the envelope closes in its normal finished form */
 function hero3D(){
   const T3=window.THREE;if(!T3)return;
   let R;try{R=new T3.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
@@ -499,23 +499,23 @@ function hero3D(){
     mk(G.str,2,fh,2.2,km,-5.6,f*fh,-3.4,.15+f*.32,.35);mk(G.str,2,fh,2.2,km,5.6,f*fh,-3.4,.15+f*.32,.35)}
   /* MEP: HVAC green, plumbing pink, fire fighting red */
   const hv=mat(0x22e06a,{emissive:0x22e06a,emissiveIntensity:.55}),pl=mat(0xff4fb4,{emissive:0xff4fb4,emissiveIntensity:.55}),ff=mat(0xff3030,{emissive:0xff3030,emissiveIntensity:.5}),el=mat(0xffd23f,{emissive:0xffd23f,emissiveIntensity:.5}),eq=mat(0xe9eef3);
-  for(let f=0;f<N;f++){const y=f*fh+fh-.62,t=1.4+f*.28;
+  for(let f=0;f<N;f++){const y=f*fh+fh-.62,t=2.3+f*.28;
     mk(G.mep,14,.5,.9,hv,0,y-.05,.9,t,.5);mk(G.mep,13,.12,.35,el,0,y+.3,-2,t+.15,.5);
     for(const x of [-5.4,-2,1.6,5])mk(G.mep,.42,.3,3.4,hv,x,y+.06,2.9,t+.2,.4);
     for(const x of [-4,-.4,3.2])mk(G.mep,.36,.28,3,hv,x,y+.07,-2.4,t+.25,.4);
     pipe(G.mep,14,.12,pl,0,y+.18,-.7,'x',t+.1,.5);
     pipe(G.mep,14,.14,ff,0,y+.2,-1.3,'x',t+.12,.5)}
-  mk(G.mep,.9,Ht+.6,.9,hv,4.2,0,-3.4,1.3,1.4);
-  pipe(G.mep,Ht+.4,.13,pl,-4.2,0,-3.3,'y',1.3,1.4);pipe(G.mep,Ht+.4,.16,ff,-3.7,0,-3.3,'y',1.3,1.4);
+  mk(G.mep,.9,Ht+.6,.9,hv,4.2,0,-3.4,2.2,1.4);
+  pipe(G.mep,Ht+.4,.13,pl,-4.2,0,-3.3,'y',2.2,1.4);pipe(G.mep,Ht+.4,.16,ff,-3.7,0,-3.3,'y',2.2,1.4);
   /* roof plant */
-  mk(G.mep,3,1.2,1.6,eq,-2.5,Ht,1.5,3,.4);mk(G.mep,3,1.2,1.6,eq,1.5,Ht,1.5,3.1,.4);mk(G.mep,2.2,1,2.2,mat(0xcfd8e0),5.4,Ht,2.6,3.2,.4);
-  mk(G.mep,8.5,.7,.9,hv,.2,Ht+.25,-.4,3.3,.5);mk(G.mep,.9,.7,3,hv,4.2,Ht+.25,-2.2,3.35,.4);
+  mk(G.mep,3,1.2,1.6,eq,-2.5,Ht,1.5,3.8,.4);mk(G.mep,3,1.2,1.6,eq,1.5,Ht,1.5,3.9,.4);mk(G.mep,2.2,1,2.2,mat(0xcfd8e0),5.4,Ht,2.6,4,.4);
+  mk(G.mep,8.5,.7,.9,hv,.2,Ht+.25,-.4,4.1,.5);mk(G.mep,.9,.7,3,hv,4.2,Ht+.25,-2.2,4.15,.4);
   const clash=new T3.Mesh(new T3.SphereGeometry(.3,20,16),new T3.MeshBasicMaterial({color:0xC5A15A}));clash.position.set(-2,3*fh-.45,.9);G.mep.add(clash);
   const ring=new T3.Mesh(new T3.RingGeometry(.42,.5,32),new T3.MeshBasicMaterial({color:0xC5A15A,transparent:true,side:T3.DoubleSide}));ring.position.copy(clash.position);G.mep.add(ring);
   /* architectural envelope (fades to a light shell once built) */
   const wm=mat(0xa3adb6,{transparent:true}),gm=mat(0x1d2a36,{roughness:.2,metalness:.5,transparent:true}),fm=mat(0xc0c8cf,{transparent:true});
   const AM=[[wm,1],[gm,.92],[fm,1]],SM=sm;
-  const TA=3.4;
+  const TA=4.9;
   for(let f=0;f<N;f++){const y=f*fh,t=TA+f*.22;
     mk(G.arch,W+.3,fh,.22,wm,0,y,D/2+.05,t,.4);mk(G.arch,W+.3,fh,.22,wm,0,y,-D/2-.05,t,.4);
     mk(G.arch,.22,fh,D,wm,-W/2-.05,y,0,t,.4);mk(G.arch,.22,fh,D,wm,W/2+.05,y,0,t,.4);
@@ -544,10 +544,10 @@ function hero3D(){
     const t=reduce?99:(now-t0)/1000;
     for(const a of A){const k=ease((t-a.t)/a.d),o=a.o;o.visible=k>0;
       if(a.grow==='x')o.scale.x=Math.max(.001,k);else if(a.grow==='z')o.scale.z=Math.max(.001,k);else o.scale.y=Math.max(.001,k)}
-    const fa=1-.86*ease((t-TF)/1.4);SM.opacity=1-.55*ease((t-TF)/1.4);SM.depthWrite=SM.opacity>.95;
+    const fa=1;SM.opacity=1;SM.depthWrite=true;
     for(const [m,b] of AM){m.opacity=b*fa;m.depthWrite=fa>.95}
-    shell.material.opacity=.55*ease((t-TF)/1.4);
-    const pu=(Math.sin(now/330)+1)/2;clash.visible=ring.visible=t>2.6;clash.scale.setScalar(.8+pu*.4);ring.scale.setScalar(1+pu*.9);ring.material.opacity=1-pu;ring.lookAt(C.position);
+    
+    const pu=(Math.sin(now/330)+1)/2;clash.visible=ring.visible=t>3.4;clash.scale.setScalar(.8+pu*.4);ring.scale.setScalar(1+pu*.9);ring.material.opacity=1-pu;ring.lookAt(C.position);
     if(!drag)rotY+=vel;B.rotation.y=rotY;B.rotation.x=tilt*.5;
     R.render(S,C)})(t0);
 }
