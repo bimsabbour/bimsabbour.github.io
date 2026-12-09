@@ -442,6 +442,10 @@ $('form').addEventListener('submit',e=>{
   $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(body);$('cpy').textContent=tx(M.cd)}catch(err){}};
 });
 $('yr').textContent=new Date().getFullYear();
+/* open on About unless the link names another section */
+if(!location.hash||location.hash==='#about'){try{history.scrollRestoration='manual'}catch(e){}
+  const go=()=>{$('about').scrollIntoView({behavior:'instant',block:'start'});onS()};
+  requestAnimationFrame(go);addEventListener('load',go,{once:true});document.fonts&&document.fonts.ready.then(go)}
 }
 </script>
 </body>
