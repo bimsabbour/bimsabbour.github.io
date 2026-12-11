@@ -81,6 +81,7 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}h3{font-size:20px;font-weigh
 .lyr button[data-g=replay]{color:#fff}.lyr button[aria-pressed=true]{border-color:var(--gold);color:#fff}.lyr button[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-end:7px;vertical-align:1px}
 .mname{order:9;flex-basis:100%;text-align:center;margin-top:8px;line-height:1.3}.mname b{display:block;font:800 17px Manrope,"IBM Plex Sans Arabic",sans-serif;color:#fff}.lyr .mname span{display:block;margin:2px 0 0;font-size:13px;color:var(--gold)}
 .leg{flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:#C9D6E3;margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-inline-end:-6px;align-self:center}
+.ldr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#C9D6E3;font:600 14px Inter,sans-serif;letter-spacing:.02em}.ldr::before{content:"BIM model ";color:var(--gold)}
 .lyr span{font-size:12.5px;color:#8FA6BD;margin-inline-start:6px}
 @media(max-width:600px){.c3{display:none}.lyr{position:static;transform:none;margin:8px auto 0;width:auto}.hfig{aspect-ratio:auto;height:auto}.hfig>#heroSvg{aspect-ratio:1/.9;height:auto!important}}
 .chip{position:absolute;background:rgba(16,42,67,.85);border:1px solid rgba(197,161,90,.5);color:#fff;font-size:13px;padding:8px 12px;border-radius:4px;backdrop-filter:blur(4px);white-space:nowrap}
@@ -106,12 +107,12 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}h3{font-size:20px;font-weigh
       </div>
       <a class="feat" href="https://www.autodesk.com/customer-stories/sabbour-consulting-customer-story"><small data-i="ftK">Autodesk customer story</small><b data-i="ftB">How Sabbour Consulting reduced coordination time by 30% across projects</b><span data-i="ftS">Arab Open University · BIM coordination on Autodesk Docs · review cycles 30–40% faster</span></a>
     </div>
-    <div class="hfig" aria-label="Interactive 3D BIM model of the Arab Open University Cairo branch">
+    <div class="hfig" aria-label="Interactive 3D BIM model of Badya City Hall">
       <div id="heroSvg" style="width:100%;height:100%"></div>
       <div class="chip c1"><b>LOD 350</b><span data-i="ch1">Federated model</span></div>
       <div class="chip c2"><b>✓</b><span data-i="ch2">Clash-free</span></div>
       <div class="chip c3"><b>7D</b><span data-i="ch3">Facility management</span></div>
-      <div class="lyr" id="lyr" hidden><div class="mname"><b data-i="mN">Arab Open University — Cairo Branch</b><span data-i="mL">Coordinated BIM model · Architecture, Structure &amp; MEP</span></div><button type="button" data-g="arch" aria-pressed="true" data-i="lA">Architecture</button><button type="button" data-g="str" aria-pressed="true" data-i="lS">Structure</button><button type="button" data-g="mep" aria-pressed="true" data-i="lM">MEP</button><button type="button" data-g="replay" data-i="lR">↻ Replay build</button><span data-i="lH">Drag to rotate</span><div class="leg"><i style="--c:#22e06a"></i>HVAC<i style="--c:#ff4fb4"></i>Plumbing<i style="--c:#ff3030"></i>Fire fighting<i style="--c:#ffd23f"></i>Electrical</div></div>
+      <div class="lyr" id="lyr" hidden><div class="mname"><b data-i="mN">Badya City Hall</b><span data-i="mL">Badya, Cairo · Revit BIM model · Architecture, Structure &amp; MEP</span></div><button type="button" data-g="arch" aria-pressed="true" data-i="lA">Architecture</button><button type="button" data-g="str" aria-pressed="true" data-i="lS">Structure</button><button type="button" data-g="mep" aria-pressed="true" data-i="lM">MEP</button><button type="button" data-g="replay" data-i="lR">↻ Replay build</button><span data-i="lH">Drag to rotate</span><div class="leg"><i style="--c:#22e06a"></i>HVAC<i style="--c:#ff4fb4"></i>Plumbing<i style="--c:#ff3030"></i>Fire fighting<i style="--c:#ffd23f"></i>Electrical</div></div>
     </div>
   </div>
 </section>
@@ -330,10 +331,11 @@ textarea{min-height:130px;resize:vertical}
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
 <script>
 {
 const T={en:{},ar:{brand:"BIM SABBOUR",nAbout:"من نحن",nServices:"خدماتنا",nProjects:"مشروعاتنا",nBim:"BIM والابتكار",nWhy:"لماذا نحن",nContact:"تواصل معنا",consult:"اطلب استشارة",
-kick:"استشارات هندسية وحلول BIM",since:"منذ 1957",ftK:"قصة نجاح على Autodesk",ftB:"كيف خفّضت صبور للاستشارات وقت التنسيق بنسبة 30% عبر مشروعاتها",ftS:"الجامعة العربية المفتوحة · تنسيق BIM عبر Autodesk Docs · دورات مراجعة أسرع بنسبة 30–40%",intro:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وشهدت نموًا وتطورًا مستمرين على مر السنين. ويحمل BIM SABBOUR هذا الإرث إلى هندسة منسّقة قائمة على النموذج.",h1:"التميّز الهندسي من خلال الابتكار.",sub:"تصميم هندسي متكامل، وحلول تنفيذ، وتقنيات BIM متقدمة.",b1:"استكشف خدماتنا",b2:"شاهد مشروعاتنا",b3:"تواصل معنا",ch1:"نموذج موحّد",ch2:"خالٍ من التعارضات",ch3:"إدارة المرافق",lA:"المعماري",lS:"الإنشائي",lM:"الكهروميكانيكي",lH:"اسحب للتدوير",mN:"الجامعة العربية المفتوحة — فرع القاهرة",cr1:"تأسيس وحدة BIM بالتعاون مع Autodesk",cr2:"أول بيت خبرة هندسي حاصل على شهادة ISO 19650 في مصر",cr3:"InfraWorks · Tekla · Synchro · Dynamo",cr4:"بيانات إدارة المرافق 7D",mL:"نموذج BIM منسّق · معماري وإنشائي وكهروميكانيكي",lR:"↻ إعادة البناء",
+kick:"استشارات هندسية وحلول BIM",since:"منذ 1957",ftK:"قصة نجاح على Autodesk",ftB:"كيف خفّضت صبور للاستشارات وقت التنسيق بنسبة 30% عبر مشروعاتها",ftS:"الجامعة العربية المفتوحة · تنسيق BIM عبر Autodesk Docs · دورات مراجعة أسرع بنسبة 30–40%",intro:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وشهدت نموًا وتطورًا مستمرين على مر السنين. ويحمل BIM SABBOUR هذا الإرث إلى هندسة منسّقة قائمة على النموذج.",h1:"التميّز الهندسي من خلال الابتكار.",sub:"تصميم هندسي متكامل، وحلول تنفيذ، وتقنيات BIM متقدمة.",b1:"استكشف خدماتنا",b2:"شاهد مشروعاتنا",b3:"تواصل معنا",ch1:"نموذج موحّد",ch2:"خالٍ من التعارضات",ch3:"إدارة المرافق",lA:"المعماري",lS:"الإنشائي",lM:"الكهروميكانيكي",lH:"اسحب للتدوير",mN:"مبنى City Hall — بادية",cr1:"تأسيس وحدة BIM بالتعاون مع Autodesk",cr2:"أول بيت خبرة هندسي حاصل على شهادة ISO 19650 في مصر",cr3:"InfraWorks · Tekla · Synchro · Dynamo",cr4:"بيانات إدارة المرافق 7D",mL:"بادية، القاهرة · نموذج BIM من Revit · معماري وإنشائي وكهروميكانيكي",lR:"↻ إعادة البناء",
 abT:"فريق واحد متكامل، من الفكرة الأولى حتى التسليم النهائي.",abP1:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وتمارس الاستشارات الهندسية منذ عام 1957. يجمع BIM SABBOUR هذا الإرث مع التصميم متعدد التخصصات، وتنفيذ المشروعات، وإدارة المشروعات، ونمذجة معلومات البناء (BIM)، ويطبّق مهندسونا المعايير الدولية وسير العمل الرقمي لتسليم مشروعات دقيقة ومنسّقة وقابلة للتنفيذ.",abP2:"يعمل كل مشروع على نموذج منسّق واحد، لتبقى قرارات التصميم والتنسيق وأعمال الموقع متوافقة طوال دورة حياة المشروع.",
 abP3:"صبور للاستشارات أول بيت خبرة هندسي حاصل على شهادة ISO 19650 في مصر، ولديها وحدة BIM متخصصة منذ 2014، ورُشّحت في 2025 من قِبل Big 5 Egypt لجائزة أفضل شركة معمارية للعام. وتخدم عملاءها في مصر والمملكة العربية السعودية وخارجهما.",visT:"الرؤية",visP:"أن نكون مرجعًا إقليميًا رائدًا في الهندسة المتكاملة والتشييد الرقمي.",misT:"الرسالة",misP:"تقديم حلول هندسية دقيقة ومنسّقة وفعّالة التكلفة من خلال الخبرة الفنية وتقنيات BIM المتقدمة.",valT:"القيم",valP:"النزاهة، والدقة، والتعاون، والتحسين المستمر.",
 svT:"خدمات تغطي دورة حياة المشروع بالكامل",svP:"أربعة محاور خدمية متكاملة يقدّمها فريق واحد منسّق على نموذج واحد.",
@@ -563,9 +565,29 @@ function hero3D(){
   cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')rotY-=.15;if(e.key==='ArrowRight')rotY+=.15});
   lyr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g==='replay'){t0=performance.now();return}const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);G[b.dataset.g].visible=on});
   const vio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});vio.observe(box);
+
+  /* the real Badya City Hall model (Revit, exported with Leia); the hand-built model shows only if it cannot load */
+  let real=null;const ldr=document.createElement('div');ldr.className='ldr';box.appendChild(ldr);
+  if(T3.GLTFLoader){B.visible=false;new T3.GLTFLoader().load('models/badya-city-hall.json',gl=>{
+    const root=gl.scene,bb0=new T3.Box3().setFromObject(root),sz=bb0.getSize(new T3.Vector3()),sc=25/Math.max(sz.x,sz.z),ctr=bb0.getCenter(new T3.Vector3());
+    const P={str:new T3.Plane(new T3.Vector3(0,-1,0),0),mep:new T3.Plane(new T3.Vector3(0,-1,0),0),arch:new T3.Plane(new T3.Vector3(0,-1,0),0)};
+    R.localClippingEnabled=true;
+    for(const k of ['str','arch','mep'])while(G[k].children.length)G[k].remove(G[k].children[0]);A.length=0;
+    const W={};for(const k of ['str','mep','arch']){W[k]=new T3.Group();W[k].scale.setScalar(sc);W[k].position.set(-ctr.x*sc,-bb0.min.y*sc,-ctr.z*sc);G[k].add(W[k])}
+    const ms=[];root.traverse(o=>{if(o.isMesh)ms.push(o)});
+    for(const o of ms){const d=(o.material.name||'arch').split('_')[0];const k=W[d]?d:'arch';const c=o.material.color.clone(),op=o.material.opacity;
+      o.material=new T3.MeshStandardMaterial({color:c,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[k]]});W[k].add(o)}
+    const scan=new T3.Mesh(new T3.PlaneGeometry(sz.x*sc*1.1,sz.z*sc*1.1),new T3.MeshBasicMaterial({color:0xC5A15A,transparent:true,opacity:0,side:T3.DoubleSide,depthWrite:false}));scan.rotation.x=-Math.PI/2;B.add(scan);
+    real={P,H:sz.y*sc+.3,scan};ldr.remove();B.visible=true;
+    const lg=lyr.querySelector('.leg');if(lg)lg.style.display='none';
+    C.position.set(34,19,37);C.lookAt(0,4.2,0);rotY=-.6;t0=performance.now();
+  },x=>{if(x.total)ldr.textContent=Math.round(x.loaded/x.total*100)+'%';else ldr.textContent=(x.loaded/1048576).toFixed(1)+' MB'},()=>{ldr.remove();B.visible=true;$('lyr').querySelector('[data-i=mN]').textContent='Arab Open University — Cairo Branch'})}
   const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
   (function loop(now){requestAnimationFrame(loop);if(!vis)return;
     const t=reduce?99:(now-t0)/1000;
+    if(real){const H=real.H,st=[['str',0,2.2],['mep',2.3,2],['arch',4.4,2.8]];let act=-1;
+      for(const [k,s,d] of st){const e=ease((t-s)/d);real.P[k].constant=e<=0?-1:H*e;if(e>0&&e<1)act=H*e}
+      real.scan.position.y=act<0?0:act;real.scan.material.opacity=act<0?0:.2;}
     for(const a of A){const k=ease((t-a.t)/a.d),o=a.o;o.visible=k>0;const v=Math.max(.001,k);
       if(a.k==='x')o.scale.x=v;else if(a.k==='z')o.scale.z=v;else if(a.k==='pop')o.scale.setScalar(v);else o.scale.y=v}
     const pu=(Math.sin(now/330)+1)/2;clash.visible=ring.visible=t>TM+1;clash.scale.setScalar(.8+pu*.4);ring.scale.setScalar(1+pu*.9);ring.material.opacity=1-pu;ring.lookAt(C.position);
