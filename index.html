@@ -576,7 +576,7 @@ function hero3D(){
     const W={};for(const k of ['str','mep','arch']){W[k]=new T3.Group();W[k].scale.setScalar(sc);W[k].position.set(-ctr.x*sc,-bb0.min.y*sc,-ctr.z*sc);G[k].add(W[k])}
     const FL=[];const ms=[];root.traverse(o=>{if(o.isMesh)ms.push(o)});
     for(const o of ms){const d=(o.material.name||'arch').split('_')[0];const k=W[d]?d:(d==='ele'?'mep':'arch');const c=o.material.color.clone(),op=o.material.opacity;
-      o.material=new T3.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:0,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[k]]});W[k].add(o);if(k==='mep')FL.push(o.material)}
+      o.material=new T3.MeshStandardMaterial({color:c,emissive:c.clone().lerp(new T3.Color(0xffffff),.55),emissiveIntensity:0,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[k]]});W[k].add(o);if(k==='mep')FL.push(o.material)}
     const scan=new T3.Mesh(new T3.PlaneGeometry(sz.x*sc*1.1,sz.z*sc*1.1),new T3.MeshBasicMaterial({color:0xC5A15A,transparent:true,opacity:0,side:T3.DoubleSide,depthWrite:false}));scan.rotation.x=-Math.PI/2;B.add(scan);
     real={P,H:sz.y*sc+.3,scan,FL};ldr.remove();B.visible=true;
     const lg=lyr.querySelector('.leg');if(lg)lg.style.display='none';
@@ -588,7 +588,7 @@ function hero3D(){
     if(real){const H=real.H,st=[['str',0,2.2],['mep',2.3,2],['arch',6.4,2.8]];let act=-1;
       for(const [k,s,d] of st){const e=ease((t-s)/d);real.P[k].constant=e<=0?-1:H*e;if(e>0&&e<1)act=H*e}
       real.scan.position.y=act<0?0:act;real.scan.material.opacity=act<0?0:.2;
-      const fl=t>4.5&&t<6.3?Math.max(0,Math.sin((t-4.5)/1.8*3*Math.PI*2-Math.PI/2)*.5+.5):0;for(const m of real.FL)m.emissiveIntensity=fl*.9;}
+      const fl=t>4.5&&t<6.3?Math.max(0,Math.sin((t-4.5)/1.8*3*Math.PI*2-Math.PI/2)*.5+.5):0;for(const m of real.FL)m.emissiveIntensity=fl*1.25;}
     for(const a of A){const k=ease((t-a.t)/a.d),o=a.o;o.visible=k>0;const v=Math.max(.001,k);
       if(a.k==='x')o.scale.x=v;else if(a.k==='z')o.scale.z=v;else if(a.k==='pop')o.scale.setScalar(v);else o.scale.y=v}
     const pu=(Math.sin(now/330)+1)/2;clash.visible=ring.visible=t>TM+1;clash.scale.setScalar(.8+pu*.4);ring.scale.setScalar(1+pu*.9);ring.material.opacity=1-pu;ring.lookAt(C.position);
