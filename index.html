@@ -187,7 +187,8 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}h3{font-size:20px;font-weigh
 dialog{border:0;padding:0;border-radius:6px;max-width:min(860px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(9,22,36,.7)}
 .dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-dialog.wide{max-width:min(1180px,96vw)}dialog.wide .dg{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.m3d{min-height:min(560px,70vh);background:#0d2236}.m3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}.m3d .ctl{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.m3d .ctl button{min-height:34px;padding:0 12px;border-radius:40px;border:1px solid rgba(197,161,90,.7);background:rgba(16,42,67,.85);color:#fff;font:600 12.5px Inter,"IBM Plex Sans Arabic",sans-serif;cursor:pointer}.m3d .ctl span{font-size:12px;color:#9FB3C8}.m3d .ldr2{position:absolute;inset:0;display:grid;place-items:center;color:#C9D6E3;font:600 14px Inter,sans-serif}@media(max-width:700px){dialog.wide .dg{grid-template-columns:1fr}.m3d{min-height:360px}}
+dialog.wide{max-width:min(1180px,96vw)}dialog.wide .dg{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.m3d{min-height:min(560px,70vh);background:#0d2236}.m3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}.m3d .ctl{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.m3d .ctl button{min-height:34px;padding:0 12px;border-radius:40px;border:1px solid rgba(197,161,90,.7);background:rgba(16,42,67,.85);color:#fff;font:600 12.5px Inter,"IBM Plex Sans Arabic",sans-serif;cursor:pointer}.m3d .ctl span{font-size:12px;color:#9FB3C8}.o3d{position:absolute;left:12px;bottom:12px;font:600 12px Inter,"IBM Plex Sans Arabic",sans-serif;color:#fff;background:rgba(16,42,67,.82);border:1px solid rgba(197,161,90,.8);padding:5px 10px;border-radius:40px;letter-spacing:.01em}.pc:hover .o3d{background:var(--gold);color:var(--navy)}.dz button{min-height:36px;padding:0 14px;border-radius:40px;border:1.5px solid var(--line);background:var(--bg);color:var(--mute);font:600 13px Inter,"IBM Plex Sans Arabic",sans-serif;cursor:pointer}.dz button[aria-pressed=true]{border-color:var(--gold);background:var(--navy);color:#fff}.dd .hint{font-size:12.5px;color:var(--mute);margin-top:6px}
+.m3d .ldr2{position:absolute;inset:0;display:grid;place-items:center;color:#C9D6E3;font:600 14px Inter,sans-serif}@media(max-width:700px){dialog.wide .dg{grid-template-columns:1fr}.m3d{min-height:360px}}
 .dg .pv{aspect-ratio:auto;min-height:280px}
 .dd{padding:28px 30px 30px;max-height:84vh;overflow:auto}
 .dd h3{font-size:26px;margin:6px 0 4px}.dd .loc{color:var(--mute);font-size:14px}
@@ -422,7 +423,7 @@ const svcTxt=p=>p.sv?p.sv.map(x=>tx(SVC[x])).join(' · '):tx(p.d);
 function rProj(){
   $('flt').innerHTML=Object.keys(CAT).filter(k=>k==='all'||PR.some(p=>p.c===k)).map(k=>`<button data-c="${k}" aria-pressed="${k===cat}">${tx(CAT[k])}</button>`).join('');
   const all=PR.map((p,k)=>({...p,k})).filter(p=>cat==='all'||p.c===cat),list=all.slice(0,shown);
-  $('pg').innerHTML=list.length?list.map(p=>`<button class="pc" data-k="${p.k}"><div class="pv orb">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:iso(p.f,{id:'p'+p.k})}${p.model?`<span class="st">3D BIM</span>`:''}${p.aw&&p.aw.length?`<span class="st">★ ${tx(L("Award","جائزة"))}</span>`:''}</div><div class="pb"><small>${tx(CAT[p.c])}${p.loc?' · '+esc(tx(p.loc)):''}</small><h3>${esc(tx(p.n))}</h3><p>${svcTxt(p)}</p></div></button>`).join(''):`<div class="empty">—</div>`;
+  $('pg').innerHTML=list.length?list.map(p=>`<button class="pc" data-k="${p.k}"><div class="pv orb">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:iso(p.f,{id:'p'+p.k})}${p.model?`<span class="o3d">⟲ ${tx(L('Open 3D model','افتح النموذج ثلاثي الأبعاد'))}</span>`:''}${p.aw&&p.aw.length?`<span class="st">★ ${tx(L("Award","جائزة"))}</span>`:''}</div><div class="pb"><small>${tx(CAT[p.c])}${p.loc?' · '+esc(tx(p.loc)):''}</small><h3>${esc(tx(p.n))}</h3><p>${svcTxt(p)}</p></div></button>`).join(''):`<div class="empty">—</div>`;
   $('more').hidden=all.length<=shown;$('more').textContent=tx(L(`Show more projects (${all.length-shown})`,`عرض مشروعات أكثر (${all.length-shown})`));
 }
 $('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;shown=12;rProj()});
@@ -430,9 +431,10 @@ $('more').addEventListener('click',()=>{shown+=12;rProj()});
 $('pg').addEventListener('error',e=>{const im=e.target;if(im.tagName==='IMG'&&!im.dataset.f){im.dataset.f=1;const pv=im.parentElement;im.remove();pv.insertAdjacentHTML('afterbegin',iso(3,{id:'x'+Math.random().toString(36).slice(2,7)}))}},true);
 const lab={sc:L("Scope of work","نطاق العمل"),ds:L("Engineering disciplines","التخصصات الهندسية"),bi:L("BIM implementation","تطبيق BIM"),de:L("Project description","وصف المشروع"),st:L("Read the Autodesk customer story →","اقرأ قصة النجاح على Autodesk ←")};
 $('pg').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;const p=PR[+b.dataset.k];
-  $('dlg').classList.toggle('wide',!!p.model);$('dgc').innerHTML=`<div class="pv ${p.model?'m3d':'orb on'}" id="mpv">${p.model?'':p.img?`<img src="${esc(p.img)}" alt="" referrerpolicy="no-referrer">`:iso(p.f,{id:'d'})}${p.on==null?'':`<span class="st ${p.on?'on':''}">${tx(stTxt(p.on))}</span>`}</div><div class="dd"><small style="color:var(--gold);font-weight:600">${tx(CAT[p.c])}</small><h3>${esc(tx(p.n))}</h3>${p.loc?`<div class="loc">${esc(tx(p.loc))}</div>`:''}${p.sv?`<h4>${tx(lab.sc)}</h4><div class="tags">${p.sv.map(x=>`<span>${tx(SVC[x])}</span>`).join('')}</div>${p.aw.length?`<h4>${tx(L('Awards','الجوائز'))}</h4><div class="tags">${p.aw.map(x=>`<span>★ ${tx(SVC[x])}</span>`).join('')}</div>`:''}`:`<h4>${tx(lab.de)}</h4><p>${tx(p.d)}</p><h4>${tx(lab.sc)}</h4><p>${tx(p.s)}</p><h4>${tx(lab.ds)}</h4><div class="tags">${p.dsc.map(x=>`<span>${x}</span>`).join('')}</div>`}${p.b?`<h4>${tx(lab.bi)}</h4><p>${tx(p.b)}</p>`:''}${p.img2?`<img class="im2" src="${p.img2}" alt="">`:''}${p.url?`<p style="margin-top:14px"><a href="${p.url}" style="color:var(--blue);font-weight:600">${tx(lab.st)}</a></p>`:''}</div>`;
+  $('dlg').classList.toggle('wide',!!p.model);$('dgc').innerHTML=`<div class="pv ${p.model?'m3d':'orb on'}" id="mpv">${p.model?'':p.img?`<img src="${esc(p.img)}" alt="" referrerpolicy="no-referrer">`:iso(p.f,{id:'d'})}${p.on==null?'':`<span class="st ${p.on?'on':''}">${tx(stTxt(p.on))}</span>`}</div><div class="dd"><small style="color:var(--gold);font-weight:600">${tx(CAT[p.c])}</small><h3>${esc(tx(p.n))}</h3>${p.loc?`<div class="loc">${esc(tx(p.loc))}</div>`:''}${p.sv?`<h4>${tx(lab.sc)}</h4><div class="tags">${p.sv.map(x=>`<span>${tx(SVC[x])}</span>`).join('')}</div>${p.aw.length?`<h4>${tx(L('Awards','الجوائز'))}</h4><div class="tags">${p.aw.map(x=>`<span>★ ${tx(SVC[x])}</span>`).join('')}</div>`:''}`:`<h4>${tx(lab.de)}</h4><p>${tx(p.d)}</p><h4>${tx(lab.sc)}</h4><p>${tx(p.s)}</p><h4>${tx(lab.ds)}</h4>${p.model?`<div class="tags dz">${[['arch',L('Architecture','المعماري')],['str',L('Structure','الإنشائي')],['mep',L('MEP','الكهروميكانيكي')],['ele',L('Electrical','الكهرباء')]].map(([g,t])=>`<button type="button" data-g="${g}" aria-pressed="true">${tx(t)}</button>`).join('')}</div><p class="hint">${tx(L('Tap a discipline to show or hide it in the model.','اضغط على أي تخصص لإظهاره أو إخفائه في النموذج.'))}</p>`:`<div class="tags">${p.dsc.map(x=>`<span>${x}</span>`).join('')}</div>`}`}${p.b?`<h4>${tx(lab.bi)}</h4><p>${tx(p.b)}</p>`:''}${p.img2?`<img class="im2" src="${p.img2}" alt="">`:''}${p.url?`<p style="margin-top:14px"><a href="${p.url}" style="color:var(--blue);font-weight:600">${tx(lab.st)}</a></p>`:''}</div>`;
   $('dlg').showModal();if(p.model)mView=bimView($('mpv'),p.model)});
-let mView=null;$('dlg').addEventListener('close',()=>{if(mView){mView();mView=null}});
+let mView=null;$('dlg').addEventListener('close',()=>{if(mView){mView.close();mView=null}});
+$('dgc').addEventListener('click',e=>{const b=e.target.closest('.dz button');if(!b||!mView)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);mView.set(b.dataset.g,on)});
 $('dx').onclick=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
 function rSteps(){
@@ -602,8 +604,8 @@ function hero3D(){
 
 /* reusable 3D BIM viewer for projects: structure, then MEP (3 flashes), then architecture; drag to rotate */
 function bimView(el,url){
-  const T3=window.THREE;if(!T3||!T3.GLTFLoader){el.innerHTML='';return ()=>{}}
-  let R;try{R=new T3.WebGLRenderer({antialias:true,alpha:true})}catch(e){return ()=>{}}
+  const T3=window.THREE;if(!T3||!T3.GLTFLoader){el.innerHTML='';return {close(){},set(){}}}
+  let R;try{R=new T3.WebGLRenderer({antialias:true,alpha:true})}catch(e){return {close(){},set(){}}}
   R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const S=new T3.Scene(),C=new T3.PerspectiveCamera(30,1,.1,400);C.position.set(27,8.5,29);C.lookAt(0,3.8,0);
@@ -614,7 +616,7 @@ function bimView(el,url){
   el.prepend(R.domElement);const ld=el.querySelector('.ldr2');
   const size=()=>{const w=el.clientWidth,hh=el.clientHeight;if(!w||!hh)return;R.setSize(w,hh,false);C.aspect=w/hh;C.updateProjectionMatrix()};
   const ro=new ResizeObserver(size);ro.observe(el);size();
-  let rotY=-.6,tilt=0,drag=null,t0=performance.now(),real=null,raf=0,alive=true;
+  let rotY=-.6,tilt=0,drag=null,t0=performance.now(),real=null,raf=0,alive=true;const VIS={str:true,mep:true,ele:true,arch:true},W={};
   const cv=R.domElement;
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,r:rotY,t:tilt};cv.setPointerCapture(e.pointerId)});
   cv.addEventListener('pointermove',e=>{if(!drag)return;rotY=drag.r+(e.clientX-drag.x)*.008;tilt=Math.max(-.2,Math.min(.3,drag.t+(e.clientY-drag.y)*.004))});
@@ -623,10 +625,10 @@ function bimView(el,url){
   new T3.GLTFLoader().load(url,gl=>{if(!alive)return;
     const root=gl.scene,bb0=new T3.Box3().setFromObject(root),sz=bb0.getSize(new T3.Vector3()),sc=25/Math.max(sz.x,sz.z),ctr=bb0.getCenter(new T3.Vector3());
     const P={str:new T3.Plane(new T3.Vector3(0,-1,0),0),mep:new T3.Plane(new T3.Vector3(0,-1,0),0),arch:new T3.Plane(new T3.Vector3(0,-1,0),0)};
-    const W={},FL=[],ms=[];for(const k in P){W[k]=new T3.Group();W[k].scale.setScalar(sc);W[k].position.set(-ctr.x*sc,-bb0.min.y*sc,-ctr.z*sc);B.add(W[k])}
+    const FL=[],ms=[];for(const k of ['str','mep','ele','arch']){W[k]=new T3.Group();W[k].scale.setScalar(sc);W[k].position.set(-ctr.x*sc,-bb0.min.y*sc,-ctr.z*sc);W[k].visible=VIS[k];B.add(W[k])}
     root.traverse(o=>{if(o.isMesh)ms.push(o)});
-    for(const o of ms){const d=(o.material.name||'arch').split('_')[0];const k=P[d]?d:(d==='ele'?'mep':'arch');const c=o.material.color.clone(),op=o.material.opacity;
-      o.material=new T3.MeshStandardMaterial({color:c,emissive:c.clone().lerp(new T3.Color(0xffffff),.55),emissiveIntensity:0,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[k]]});W[k].add(o);if(k==='mep')FL.push(o.material)}
+    for(const o of ms){const d=(o.material.name||'arch').split('_')[0];const k=W[d]?d:'arch',pk=k==='ele'?'mep':k;const c=o.material.color.clone(),op=o.material.opacity;
+      o.material=new T3.MeshStandardMaterial({color:c,emissive:c.clone().lerp(new T3.Color(0xffffff),.55),emissiveIntensity:0,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[pk]]});W[k].add(o);if(pk==='mep')FL.push(o.material)}
     const scan=new T3.Mesh(new T3.PlaneGeometry(sz.x*sc*1.1,sz.z*sc*1.1),new T3.MeshBasicMaterial({color:0xC5A15A,transparent:true,opacity:0,side:T3.DoubleSide,depthWrite:false}));scan.rotation.x=-Math.PI/2;B.add(scan);
     real={P,H:sz.y*sc+.3,scan,FL};ld.remove();t0=performance.now()},
     x=>{if(x.total)ld.textContent='BIM model '+Math.round(x.loaded/x.total*100)+'%'},()=>{ld.textContent='—'});
@@ -637,7 +639,7 @@ function bimView(el,url){
       real.scan.position.y=act<0?0:act;real.scan.material.opacity=act<0?0:.2;
       const fl=t>4.5&&t<6.3?Math.max(0,Math.sin((t-4.5)/1.8*3*Math.PI*2-Math.PI/2)*.5+.5):0;for(const m of real.FL)m.emissiveIntensity=fl*1.25}
     if(!drag&&!reduce)rotY+=.0026;B.rotation.y=rotY;B.rotation.x=tilt*.5;R.render(S,C)})(t0);
-  return ()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();R.dispose();try{R.forceContextLoss()}catch(e){}el.innerHTML=''};
+  return {close:()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();R.dispose();try{R.forceContextLoss()}catch(e){}el.innerHTML=''},set:(g,on)=>{VIS[g]=on;if(W[g])W[g].visible=on}};
 }
 if(window.THREE)hero3D();else addEventListener('load',hero3D,{once:true});
 
