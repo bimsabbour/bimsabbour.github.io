@@ -625,8 +625,8 @@ function bimView(el,url){
   cv.addEventListener('wheel',e=>{if(!wk.on||!real)return;e.preventDefault();const s=-Math.sign(e.deltaY)*real.sc*1.2;wk.x-=Math.sin(wk.yaw)*s;wk.z-=Math.cos(wk.yaw)*s},{passive:false});
   el.querySelector('[data-a=rp]').onclick=()=>{t0=performance.now()};
   const wbt=el.querySelector('[data-a=wk]'),pad=el.querySelector('.wpad');
-  const ghost=on=>{const GR=new T3.Color(0xB9BEC4);for(const [k,g] of [['arch',.6]])W[k]&&W[k].traverse(o=>{if(!o.isMesh)return;const m=o.material,u=m.userData;if(!u.o)u.o={op:m.opacity,tr:m.transparent,dw:m.depthWrite,c:m.color.clone()};
-    if(on){m.transparent=true;m.opacity=Math.min(u.o.op,g);m.depthWrite=false;m.color.copy(GR)}else{m.transparent=u.o.tr;m.opacity=u.o.op;m.depthWrite=u.o.dw;m.color.copy(u.o.c)}m.needsUpdate=true})};
+  const ghost=on=>{for(const [k,g] of [['arch',.6]])W[k]&&W[k].traverse(o=>{if(!o.isMesh||!o.material.userData.ceil)return;const m=o.material,u=m.userData;if(!u.o)u.o={op:m.opacity,tr:m.transparent,dw:m.depthWrite};
+    if(on){m.transparent=true;m.opacity=Math.min(u.o.op,g);m.depthWrite=false}else{m.transparent=u.o.tr;m.opacity=u.o.op;m.depthWrite=u.o.dw}m.needsUpdate=true})};
   const walk=on=>{if(!real)return;ghost(on);wk.on=on;wk.k={};wk.v=0;wbt.setAttribute('aria-pressed',on);pad.hidden=!on;kpd.hidden=!on;el.classList.toggle('wkon',on);el.querySelector('[data-h=o]').hidden=on;el.querySelector('[data-h=w]').hidden=!on;
     if(on){rotY=0;B.rotation.y=0;t0=performance.now()-20000;wk.x=0;wk.z=real.hz+5*real.sc;real.li=0;wk.y=wk.ty=real.lv[0]+1.6*real.sc;wk.yaw=0;wk.pt=0;C.fov=65;C.near=.02;C.rotation.order='YXZ';cv.focus()}else{C.fov=30;C.near=.1}C.updateProjectionMatrix()};
   wbt.onclick=()=>walk(!wk.on);
@@ -656,8 +656,8 @@ function bimView(el,url){
     const P={str:new T3.Plane(new T3.Vector3(0,-1,0),0),mep:new T3.Plane(new T3.Vector3(0,-1,0),0),arch:new T3.Plane(new T3.Vector3(0,-1,0),0)};
     const FL=[],ms=[];for(const k of ['str',...MS,'arch']){W[k]=new T3.Group();W[k].scale.setScalar(sc);W[k].position.set(-ctr.x*sc,-bb0.min.y*sc,-ctr.z*sc);W[k].visible=VIS[k];B.add(W[k])}
     root.traverse(o=>{if(o.isMesh)ms.push(o)});
-    for(const o of ms){const d=(o.material.name||'arch').split('_')[0];const k=W[d]?d:(d==='mep'?'hvac':'arch'),pk=MS.includes(k)?'mep':k;const c=o.material.color.clone(),op=o.material.opacity;
-      o.material=new T3.MeshStandardMaterial({color:c,emissive:c.clone().lerp(new T3.Color(0xffffff),.55),emissiveIntensity:0,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[pk]]});W[k].add(o);if(pk==='mep')FL.push(o.material)}
+    for(const o of ms){const d=(o.material.name||'arch').split('_')[0],cl=/_c$/.test(o.material.name||'');const k=W[d]?d:(d==='mep'?'hvac':'arch'),pk=MS.includes(k)?'mep':k;const c=o.material.color.clone(),op=o.material.opacity;
+      o.material=new T3.MeshStandardMaterial({color:c,emissive:c.clone().lerp(new T3.Color(0xffffff),.55),emissiveIntensity:0,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[pk]]});o.material.userData.ceil=cl;W[k].add(o);if(pk==='mep')FL.push(o.material)}
     const scan=new T3.Mesh(new T3.PlaneGeometry(sz.x*sc*1.1,sz.z*sc*1.1),new T3.MeshBasicMaterial({color:0xC5A15A,transparent:true,opacity:0,side:T3.DoubleSide,depthWrite:false}));scan.rotation.x=-Math.PI/2;B.add(scan);
     B.updateMatrixWorld(true);const bins={},bs=.25*sc,va=new T3.Vector3(),vb=new T3.Vector3(),vc=new T3.Vector3(),cr=new T3.Vector3();
     for(const g of (W.str.children.length?['str']:['arch']))W[g].traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,ix=o.geometry.index,n=ix?ix.count:p.count,A=p.array,nf=!p.normalized?1:A instanceof Int16Array?1/32767:A instanceof Uint16Array?1/65535:A instanceof Int8Array?1/127:A instanceof Uint8Array?1/255:1;
