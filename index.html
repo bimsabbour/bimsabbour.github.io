@@ -647,7 +647,7 @@ function bimView(el,url){
   const ghost=on=>{for(const [k,g] of [['arch',.35]])W[k]&&W[k].traverse(o=>{if(!o.isMesh||!o.material.userData.ceil)return;const m=o.material,u=m.userData;if(!u.o)u.o={op:m.opacity,tr:m.transparent,dw:m.depthWrite};
     if(on){m.transparent=true;m.opacity=Math.min(u.o.op,g);m.depthWrite=false}else{m.transparent=u.o.tr;m.opacity=u.o.op;m.depthWrite=u.o.dw}m.needsUpdate=true})};
   const walk=on=>{if(!real)return;ghost(on);wk.on=on;wk.k={};wk.v=0;wbt.setAttribute('aria-pressed',on);pad.hidden=!on;kpd.hidden=!on;el.classList.toggle('wkon',on);el.querySelector('[data-h=o]').hidden=on;el.querySelector('[data-h=w]').hidden=!on;
-    if(on){rotY=0;B.rotation.y=0;t0=performance.now()-20000;wk.x=0;wk.z=real.hz+5*real.sc;real.li=0;wk.y=wk.ty=real.lv[0]+1.6*real.sc;wk.yaw=0;wk.pt=0;C.fov=65;C.near=.02;C.rotation.order='YXZ';cv.focus()}else{C.fov=30;C.near=.1}C.updateProjectionMatrix()};
+    if(on){rotY=0;B.rotation.y=0;t0=performance.now()-20000;wk.x=0;wk.z=real.hz+5*real.sc;real.li=0;wk.y=wk.ty=real.lv[0]+1.6*real.sc;wk.yaw=0;wk.pt=0;const E=real.ent;if(E){const d=6*real.sc;wk.x=E.x+E.nx*d;wk.z=E.z+E.nz*d;wk.yaw=Math.atan2(E.nx,E.nz);let bi=0;real.lv.forEach((y,i)=>{if(Math.abs(y-E.y)<Math.abs(real.lv[bi]-E.y))bi=i});real.li=bi;wk.y=wk.ty=E.y+1.6*real.sc}C.fov=65;C.near=.02;C.rotation.order='YXZ';cv.focus()}else{C.fov=30;C.near=.1}C.updateProjectionMatrix()};
   wbt.onclick=()=>walk(!wk.on);
   const kpd=el.querySelector('.kp'),OC=new T3.OrthographicCamera(-1,1,1,-1,.1,800),KC=new T3.Plane(new T3.Vector3(0,-1,0),0);OC.up.set(0,0,-1);
   const mk=new T3.Group(),mkm=new T3.MeshBasicMaterial({color:0xE63333,depthTest:false,transparent:true}),fov=new T3.Mesh(new T3.CircleGeometry(1,24,Math.PI/2-.55,1.1),new T3.MeshBasicMaterial({color:0xE63333,transparent:true,opacity:.28,depthTest:false,side:T3.DoubleSide}));
@@ -683,7 +683,7 @@ function bimView(el,url){
       for(let i=0;i<n;i+=3){const a=ix?ix.getX(i):i,b2=ix?ix.getX(i+1):i+1,c2=ix?ix.getX(i+2):i+2;va.fromBufferAttribute(p,a).multiplyScalar(nf).applyMatrix4(o.matrixWorld);vb.fromBufferAttribute(p,b2).multiplyScalar(nf).applyMatrix4(o.matrixWorld);vc.fromBufferAttribute(p,c2).multiplyScalar(nf).applyMatrix4(o.matrixWorld);
         cr.subVectors(vb,va).cross(vc.clone().sub(va));const ar=cr.length()/2;if(ar<=0||Math.abs(cr.y)/(2*ar)<.95)continue;const k=Math.round((va.y+vb.y+vc.y)/3/bs);bins[k]=(bins[k]||0)+ar}});
     const mx=Math.max(0,...Object.values(bins));let lv=Object.keys(bins).map(Number).filter(k=>bins[k]>mx*.15).sort((a,b)=>a-b).map(k=>k*bs);const lv2=[];for(const y of lv){if(lv2.length&&y-lv2[lv2.length-1]<2*sc)lv2[lv2.length-1]=Math.max(lv2[lv2.length-1],y);else lv2.push(y)}if(!lv2.length)lv2.push(0);
-    real={P,H:sz.y*sc+.3,scan,FL,sc,hx:sz.x*sc/2,hz:sz.z*sc/2,lv:lv2,li:0};ld.remove();t0=performance.now()},
+    const en=root.userData&&root.userData.ent;real={P,H:sz.y*sc+.3,scan,FL,sc,hx:sz.x*sc/2,hz:sz.z*sc/2,lv:lv2,li:0,ent:en&&en.fx!=null?{x:(en.fx-.5)*sz.x*sc,y:en.fy*sz.y*sc,z:(en.fz-.5)*sz.z*sc,nx:en.nx,nz:en.nz}:null};ld.remove();t0=performance.now()},
     x=>{if(x.total)ld.textContent='BIM model '+Math.round(x.loaded/x.total*100)+'%'},()=>{ld.textContent='—'});
   const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
   (function loop(now){if(!alive)return;raf=requestAnimationFrame(loop);
