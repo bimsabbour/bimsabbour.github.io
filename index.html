@@ -34,7 +34,7 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}h3{font-size:20px;font-weigh
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-.ir small{display:block;color:var(--mute);font-size:13px;margin-top:3px}</style>
+.ir small{display:block;color:var(--mute);font-size:13px;margin-top:3px}.certs{margin-top:56px}.certs h3{color:#fff;font-size:22px;margin:0 0 18px}.certs .hint{color:#8FA6BD;font-size:13px;margin-top:10px}.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.cc{display:flex;gap:18px;align-items:flex-start;text-align:start;background:rgba(255,255,255,.04);border:1px solid rgba(197,161,90,.45);border-radius:10px;padding:16px;color:#fff;cursor:zoom-in;font:inherit;transition:background .2s,border-color .2s}.cc:hover{background:rgba(255,255,255,.08);border-color:var(--gold)}.cc img{width:120px;height:auto;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.35);flex:none;background:#fff}.cct{display:flex;flex-direction:column;gap:6px}.cct b{font:800 17px Manrope,Inter,sans-serif;color:var(--gold)}.cct i{font-style:normal;color:#D5E0EA;font-size:14.5px;line-height:1.55}.cct small{color:#8FA6BD;font-size:12.5px}.cdlg{max-width:min(900px,94vw);background:#fff;padding:0;border:0;border-radius:8px}.cdlg::backdrop{background:rgba(8,20,33,.8)}.cdlg img{display:block;width:100%;height:auto;max-height:92vh;object-fit:contain}.cdlg .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:16px;cursor:pointer}@media(max-width:560px){.cc{flex-direction:column}.cc img{width:100%;max-width:260px}}</style>
 </head>
 <body>
 
@@ -235,6 +235,15 @@ dialog.wide{max-width:min(1440px,97vw);width:97vw}dialog.wide .dg{grid-template-
     <div class="stage"><div class="fig" id="stageFig"></div><div class="sd" id="sd"></div></div>
   </div>
   <div class="dims rv" id="dims"></div>
+  <div class="certs rv">
+    <h3 data-i="ceT">Certifications &amp; accreditation</h3>
+    <div class="cg">
+      <button type="button" class="cc" data-src="img/cert-iso19650.jpg" data-alt="ISO 19650:2018 certificate of registration — Sabbour Consulting"><img src="img/cert-iso19650-sm.jpg" alt="ISO 19650:2018 certificate of registration" loading="lazy"><span class="cct"><b>ISO 19650:2018</b><i data-i="ce1">Sabbour Consulting — certified for information management using BIM (ISO 19650-1 &amp; 19650-2) across engineering services, design, design review, project management and construction supervision.</i><small data-i="ce1s">UK Certification &amp; Inspection (UKAF) · Cert. No. UQ-2024112518 · Valid to Nov 2027</small></span></button>
+      <button type="button" class="cc" data-src="img/cert-bim-iso19650-course.jpg" data-alt="BIM Management and ISO 19650 certificate"><img src="img/cert-bim-iso19650-course-sm.jpg" alt="BIM Management and ISO 19650 course certificate" loading="lazy"><span class="cct"><b data-i="ce2t">BIM Management &amp; ISO 19650</b><i data-i="ce2">Professional certificate for our BIM team (Eng. Osama Younis Hasab) — competence to apply and integrate BIM concepts, standards and collaborative practices.</i><small data-i="ce2s">Egyptian Engineers Syndicate × ICPM Academy · 48 training hours · July 2025</small></span></button>
+    </div>
+    <p class="hint" data-i="ceH">Tap a certificate to view it full size.</p>
+  </div>
+  <dialog id="cdlg" class="cdlg"><button type="button" class="x" id="cdx" aria-label="Close">✕</button><img id="cimg" alt=""></dialog>
 </div></section>
 
 <style>
@@ -337,7 +346,7 @@ textarea{min-height:130px;resize:vertical}
 <script>
 {
 const T={en:{},ar:{brand:"BIM SABBOUR",nAbout:"من نحن",nServices:"خدماتنا",nProjects:"مشروعاتنا",nBim:"BIM والابتكار",nWhy:"لماذا نحن",nContact:"تواصل معنا",consult:"اطلب استشارة",
-kick:"استشارات هندسية وحلول BIM",since:"منذ 1957",ftK:"قصة نجاح على Autodesk",ftB:"كيف خفّضت صبور للاستشارات وقت التنسيق بنسبة 30% عبر مشروعاتها",ftS:"الجامعة العربية المفتوحة · تنسيق BIM عبر Autodesk Docs · دورات مراجعة أسرع بنسبة 30–40%",intro:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وشهدت نموًا وتطورًا مستمرين على مر السنين. ويحمل BIM SABBOUR هذا الإرث إلى هندسة منسّقة قائمة على النموذج.",h1:"التميّز الهندسي من خلال الابتكار.",sub:"تصميم هندسي متكامل، وحلول تنفيذ، وتقنيات BIM متقدمة.",b1:"استكشف خدماتنا",b2:"شاهد مشروعاتنا",b3:"تواصل معنا",ch1:"نموذج موحّد",ch2:"خالٍ من التعارضات",ch3:"إدارة المرافق",lA:"المعماري",lS:"الإنشائي",lM:"الكهروميكانيكي",lH:"اسحب للتدوير",mN:"مبنى City Hall — بادية",cr1:"تأسيس وحدة BIM بالتعاون مع Autodesk",cr2:"أول بيت خبرة هندسي حاصل على شهادة ISO 19650 في مصر",cr3:"InfraWorks · Tekla · Synchro · Dynamo",cr4:"بيانات إدارة المرافق 7D",mL:"بادية، القاهرة · نموذج BIM من Revit · معماري وإنشائي وكهروميكانيكي",lR:"↻ إعادة البناء",
+kick:"استشارات هندسية وحلول BIM",since:"منذ 1957",ftK:"قصة نجاح على Autodesk",ftB:"كيف خفّضت صبور للاستشارات وقت التنسيق بنسبة 30% عبر مشروعاتها",ftS:"الجامعة العربية المفتوحة · تنسيق BIM عبر Autodesk Docs · دورات مراجعة أسرع بنسبة 30–40%",intro:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وشهدت نموًا وتطورًا مستمرين على مر السنين. ويحمل BIM SABBOUR هذا الإرث إلى هندسة منسّقة قائمة على النموذج.",h1:"التميّز الهندسي من خلال الابتكار.",sub:"تصميم هندسي متكامل، وحلول تنفيذ، وتقنيات BIM متقدمة.",b1:"استكشف خدماتنا",b2:"شاهد مشروعاتنا",b3:"تواصل معنا",ch1:"نموذج موحّد",ch2:"خالٍ من التعارضات",ch3:"إدارة المرافق",lA:"المعماري",lS:"الإنشائي",lM:"الكهروميكانيكي",lH:"اسحب للتدوير",mN:"مبنى City Hall — بادية",cr1:"تأسيس وحدة BIM بالتعاون مع Autodesk",cr2:"أول بيت خبرة هندسي حاصل على شهادة ISO 19650 في مصر",cr3:"InfraWorks · Tekla · Synchro · Dynamo",cr4:"بيانات إدارة المرافق 7D",ceT:"الشهادات والاعتمادات",ce1:"صبور للاستشارات — معتمدة في إدارة المعلومات باستخدام BIM وفق ISO 19650-1 و19650-2 في الخدمات الهندسية والتصميم ومراجعة التصميم وإدارة المشروعات والإشراف على التنفيذ.",ce1s:"UK Certification & Inspection (UKAF) · شهادة رقم UQ-2024112518 · سارية حتى نوفمبر 2027",ce2t:"إدارة BIM وISO 19650",ce2:"شهادة مهنية لفريق BIM لدينا (م. أسامة يونس حسب) — كفاءة في تطبيق ودمج مفاهيم ومعايير وممارسات BIM التعاونية.",ce2s:"نقابة المهندسين المصرية × أكاديمية ICPM · 48 ساعة تدريبية · يوليو 2025",ceH:"اضغط على أي شهادة لعرضها بالحجم الكامل.",mL:"بادية، القاهرة · نموذج BIM من Revit · معماري وإنشائي وكهروميكانيكي",lR:"↻ إعادة البناء",
 abT:"فريق واحد متكامل، من الفكرة الأولى حتى التسليم النهائي.",abP1:"صبور للاستشارات من أبرز مكاتب الاستشارات الهندسية متعددة التخصصات في المنطقة، وتمارس الاستشارات الهندسية منذ عام 1957. وعلى مدار أكثر من 67 عامًا نفّذت مشروعات معقدة متعددة التخصصات داخل مصر وخارجها لصالح جهات حكومية ومنظمات غير هادفة للربح والقطاع الخاص. يجمع BIM SABBOUR هذا الإرث مع التصميم متعدد التخصصات، وتنفيذ المشروعات، وإدارة المشروعات، ونمذجة معلومات البناء (BIM)، ويطبّق مهندسونا المعايير الدولية وسير العمل الرقمي لتسليم مشروعات دقيقة ومنسّقة وقابلة للتنفيذ.",abP2:"يعمل كل مشروع على نموذج منسّق واحد، لتبقى قرارات التصميم والتنسيق وأعمال الموقع متوافقة طوال دورة حياة المشروع.",
 abP3:"صبور للاستشارات أول بيت خبرة هندسي حاصل على شهادة ISO 19650 في مصر، ولديها وحدة BIM متخصصة منذ 2014، ورُشّحت في 2025 من قِبل Big 5 Egypt لجائزة أفضل شركة معمارية للعام. وتخدم عملاءها في مصر والمملكة العربية السعودية وخارجهما.",visT:"الرؤية",visP:"أن نكون مرجعًا إقليميًا رائدًا في الهندسة المتكاملة والتشييد الرقمي.",misT:"الرسالة",misP:"تقديم حلول هندسية دقيقة ومنسّقة وفعّالة التكلفة من خلال الخبرة الفنية وتقنيات BIM المتقدمة.",valT:"القيم",valP:"النزاهة، والدقة، والتعاون، والتحسين المستمر.",
 svT:"خدمات تغطي دورة حياة المشروع بالكامل",svP:"أربعة محاور خدمية متكاملة يقدّمها فريق واحد منسّق على نموذج واحد.",
@@ -681,6 +690,10 @@ function bimView(el,url){
 }
 function orbB(C,x,y,z){const o=C.position.clone().sub({x,y,z});const h=Math.hypot(o.x,o.z);C.userData.o={x,y,z,r:o.length(),az:Math.atan2(o.x,o.z),el:Math.atan2(o.y,h)};C.lookAt(x,y,z)}
 function orbS(C,tl){const o=C.userData.o;if(!o)return;const el=Math.max(.04,Math.min(1.35,o.el+tl));C.position.set(o.x+o.r*Math.cos(el)*Math.sin(o.az),o.y+o.r*Math.sin(el),o.z+o.r*Math.cos(el)*Math.cos(o.az));C.lookAt(o.x,o.y,o.z)}
+
+(()=>{const d=document.getElementById('cdlg');if(!d)return;const im=document.getElementById('cimg');
+document.querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.dataset.alt;d.showModal()}));
+document.getElementById('cdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
 if(window.THREE)hero3D();else addEventListener('load',hero3D,{once:true});
 
 /* always open at the very top unless the link names a section */
