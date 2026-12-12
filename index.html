@@ -625,7 +625,7 @@ function bimView(el,url){
   cv.addEventListener('wheel',e=>{if(!wk.on||!real)return;e.preventDefault();const s=-Math.sign(e.deltaY)*real.sc*1.2;wk.x-=Math.sin(wk.yaw)*s;wk.z-=Math.cos(wk.yaw)*s},{passive:false});
   el.querySelector('[data-a=rp]').onclick=()=>{t0=performance.now()};
   const wbt=el.querySelector('[data-a=wk]'),pad=el.querySelector('.wpad');
-  const ghost=on=>{for(const [k,g] of [['arch',.14],['str',.3]])W[k]&&W[k].traverse(o=>{if(!o.isMesh)return;const m=o.material,u=m.userData;if(!u.o)u.o={op:m.opacity,tr:m.transparent,dw:m.depthWrite};
+  const ghost=on=>{for(const [k,g] of [['arch',.3],['str',.5]])W[k]&&W[k].traverse(o=>{if(!o.isMesh)return;const m=o.material,u=m.userData;if(!u.o)u.o={op:m.opacity,tr:m.transparent,dw:m.depthWrite};
     if(on){m.transparent=true;m.opacity=Math.min(u.o.op,g);m.depthWrite=false}else{m.transparent=u.o.tr;m.opacity=u.o.op;m.depthWrite=u.o.dw}m.needsUpdate=true})};
   const walk=on=>{if(!real)return;ghost(on);wk.on=on;wk.k={};wk.v=0;wbt.setAttribute('aria-pressed',on);pad.hidden=!on;kpd.hidden=!on;el.classList.toggle('wkon',on);el.querySelector('[data-h=o]').hidden=on;el.querySelector('[data-h=w]').hidden=!on;
     if(on){rotY=0;B.rotation.y=0;t0=performance.now()-20000;wk.x=0;wk.z=real.hz+5*real.sc;real.li=0;wk.y=wk.ty=real.lv[0]+1.6*real.sc;wk.yaw=0;wk.pt=0;C.fov=65;C.near=.02;C.rotation.order='YXZ';cv.focus()}else{C.fov=30;C.near=.1}C.updateProjectionMatrix()};
