@@ -681,7 +681,7 @@ function bimView(el,url,opt={}){
     const roomsOf=i=>R.length?R.filter(r=>r.lv===LV[i].name).sort((a,b)=>(a.no+'').localeCompare(b.no+'',undefined,{numeric:true})):[];
     const showF=i=>{fp.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===i));const rs=roomsOf(i);
       rms.innerHTML=rs.length?`<h4>${tx(L('Rooms','الفراغات'))} <small>(${rs.length})</small></h4><div class="rml">${rs.map(r=>`<button type="button" data-r="${R.indexOf(r)}">${esc(r.n)}${r.no?` <small>${esc(r.no)}</small>`:''}</button>`).join('')}</div>`:`<p class="hint">${tx(R.length?L('No rooms on this floor.','لا توجد فراغات في هذا الدور.'):L('Room names will appear here once the model is exported with Revit rooms.','أسماء الفراغات هتظهر هنا لما الموديل يتصدّر ومعاه الـ Rooms من الريفيت.'))}</p>`};
-    const goRoom=r=>{wk.x=r.x;wk.z=r.z;wk.ty=wk.y=r.y+1.5*real.sc;wk.pt=0};
+    const goRoom=r=>{wk.x=r.x;wk.z=r.z;wk.ty=wk.y=r.y+1.0*real.sc;wk.pt=0};
     fp.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f!=null){const i=+b.dataset.f;const rs=roomsOf(i);
         if(rs.length){const inside=Math.abs(wk.x)<real.hx&&Math.abs(wk.z)<real.hz;wk.ty=wk.y=LV[i].y+1.5*real.sc;if(!inside){const big=rs.filter(r=>!/STAIR|ELEV|SHAFT|LIFT|DUCT|RISER/i.test(r.n)).sort((a,b)=>b.a-a.a)[0]||rs[0];goRoom(big)}}
         else{wk.ty=LV[i].y+1.6*real.sc;const inside=Math.abs(wk.x)<real.hx&&Math.abs(wk.z)<real.hz;if(!inside){const E=real.ent;if(E){wk.x=E.x-E.nx*3*real.sc;wk.z=E.z-E.nz*3*real.sc;wk.yaw=Math.atan2(E.nx,E.nz)}else{wk.x=0;wk.z=0}}wk.y=wk.ty}
@@ -702,7 +702,7 @@ function bimView(el,url,opt={}){
     const FL=[],ms=[];for(const k of ['str',...MS,'arch']){W[k]=new T3.Group();W[k].scale.setScalar(sc);W[k].position.set(-ctr.x*sc,-bb0.min.y*sc,-ctr.z*sc);W[k].visible=VIS[k];B.add(W[k])}
     root.traverse(o=>{if(o.isMesh)ms.push(o)});
     for(const o of ms){const d=(o.material.name||'arch').split('_')[0],cl=/_c$/.test(o.material.name||'');const k=W[d]?d:(d==='mep'?'hvac':'arch'),pk=MS.includes(k)?'mep':k;const c=o.material.color.clone(),op=o.material.opacity;
-      o.material=new T3.MeshStandardMaterial({color:c,emissive:c.clone().lerp(new T3.Color(0xffffff),.55),emissiveIntensity:0,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[pk]]});o.material.userData.ceil=cl;W[k].add(o);if(pk==='mep')FL.push(o.material)}
+      o.material=new T3.MeshStandardMaterial({color:c,emissive:c.clone().lerp(new T3.Color(0xffffff),.55),emissiveIntensity:0,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[pk]]});o.material.userData.ceil=cl;if(cl){o.material.transparent=true;o.material.opacity=.35;o.material.depthWrite=false}W[k].add(o);if(pk==='mep')FL.push(o.material)}
     const scan=new T3.Mesh(new T3.PlaneGeometry(sz.x*sc*1.1,sz.z*sc*1.1),new T3.MeshBasicMaterial({color:0xC5A15A,transparent:true,opacity:0,side:T3.DoubleSide,depthWrite:false}));scan.rotation.x=-Math.PI/2;B.add(scan);
     B.updateMatrixWorld(true);const bins={},bs=.25*sc,va=new T3.Vector3(),vb=new T3.Vector3(),vc=new T3.Vector3(),cr=new T3.Vector3();
     for(const g of (W.str.children.length?['str']:['arch']))W[g].traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,ix=o.geometry.index,n=ix?ix.count:p.count,A=p.array,nf=!p.normalized?1:A instanceof Int16Array?1/32767:A instanceof Uint16Array?1/65535:A instanceof Int8Array?1/127:A instanceof Uint8Array?1/255:1;
