@@ -645,7 +645,7 @@ function bimView(el,url){
   const rup=()=>{if(!rt)return;if(performance.now()-rt<220)rstep(rv.y,rv.p);rv.y=rv.p=0;rt=0};rpd.addEventListener('pointerup',rup);rpd.addEventListener('pointercancel',rup);
   const flr=d=>{const e1=1.6*real.sc,lv=real.lv;let t=null;if(d>0){for(const y of lv)if(y+e1>wk.ty+.3*real.sc){t=y+e1;break}}else{for(let i=lv.length-1;i>=0;i--)if(lv[i]+e1<wk.ty-.3*real.sc){t=lv[i]+e1;break}}if(t!=null)wk.ty=t};
   const vs={};const vDown=(id,d)=>{if(!real)return;const now=performance.now();vs[id]={t:now,d,h:setTimeout(()=>{if(vs[id]){vs[id].free=true;wk.v=d}},230)}};
-  const vUp=id=>{const st=vs[id];if(!st)return;clearTimeout(st.h);delete vs[id];if(st.free){wk.v=0;return}const now=performance.now();if(vs['l'+id]&&now-vs['l'+id]<500){flr(st.d);delete vs['l'+id]}else{vs['l'+id]=now;wk.ty=Math.max(.3*real.sc,Math.min(real.H+3*real.sc,wk.ty+st.d*.5*real.sc))}};
+  const vUp=id=>{const st=vs[id];if(!st)return;clearTimeout(st.h);delete vs[id];if(st.free){wk.v=0;return}const now=performance.now();if(vs['l'+id]&&now-vs['l'+id]<500){flr(st.d);delete vs['l'+id]}else{vs['l'+id]=now;wk.ty=Math.max(.3*real.sc,Math.min(real.H+3*real.sc,wk.ty+st.d*.25*real.sc))}};
   const KM={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'};
   const kd=e=>{if(!wk.on)return;if(e.key==='Escape'){walk(false);e.preventDefault();return}const vd=e.code==='KeyE'||e.code==='PageUp'?1:e.code==='KeyQ'||e.code==='PageDown'?-1:0;if(vd){e.preventDefault();if(!e.repeat)vDown(e.code,vd);return}const m=KM[e.code];if(m){wk.k[m]=true;e.preventDefault()}};
   const ku=e=>{const m=KM[e.code];if(m)wk.k[m]=false;if(/^(KeyE|KeyQ|PageUp|PageDown)$/.test(e.code))vUp(e.code)};addEventListener('keydown',kd,true);addEventListener('keyup',ku);
