@@ -487,7 +487,7 @@ function apply(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-i]').forEach(e=>{const v=T[lang][e.dataset.i];if(v!=null)e.textContent=v});
   $('lang').textContent=lang==='ar'?'EN':'عربي';
-  document.title=lang==='ar'?'BIM SABBOUR – استشارات BIM ومكتب استشاري هندسي | صبور':'BIM SABBOUR – BIM Consultancy & Engineering Consultants';{const m=document.querySelector('meta[name=description]');if(m)m.content=lang==='ar'?'صبور للاستشارات الهندسية منذ 1957 — أول مكتب استشاري هندسي في مصر معتمد ISO 19650: استشارات BIM، نمذجة Revit، كشف التعارضات، كهروميكانيكا وإشراف.':'Sabbour Consulting since 1957 — Egypt's first ISO 19650 certified engineering consultancy: BIM, Revit modeling, clash detection, MEP and supervision.'}
+  document.title=lang==='ar'?'BIM SABBOUR – استشارات BIM ومكتب استشاري هندسي | صبور':'BIM SABBOUR – BIM Consultancy & Engineering Consultants';{const m=document.querySelector('meta[name=description]');if(m)m.content=lang==='ar'?'صبور للاستشارات الهندسية منذ 1957 — أول مكتب استشاري هندسي في مصر معتمد ISO 19650: استشارات BIM، نمذجة Revit، كشف التعارضات، كهروميكانيكا وإشراف.':'Sabbour Consulting since 1957 — Egypt\'s first ISO 19650 certified engineering consultancy: BIM, Revit modeling, clash detection, MEP and supervision.'}
   rVals();rTabs();rProj();rSteps();rRest();
 }
 $('lang').onclick=()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('lang',lang)}catch(e){}apply()};
@@ -737,7 +737,7 @@ function orbS(C,tl){const o=C.userData.o;if(!o)return;const el=Math.max(.04,Math
 document.querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.dataset.alt;d.showModal()}));
 document.getElementById('cdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
 
-(()=>{const BUILD='1797162698';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
+(()=>{const BUILD='1797168762';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setTimeout(chk,3000);})();
 (()=>{let dp=null;const B=document.getElementById('instB'),M=document.getElementById('ipm'),go=document.getElementById('ipGo');
 const std=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
