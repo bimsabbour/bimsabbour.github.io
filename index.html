@@ -732,9 +732,11 @@ function orbS(C,tl){const o=C.userData.o;if(!o)return;const el=Math.max(.04,Math
 document.querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.dataset.alt;d.showModal()}));
 document.getElementById('cdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
 
+(()=>{const BUILD='1797120283';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setTimeout(chk,3000);})();
 (()=>{let dp=null;const B=document.getElementById('instB'),M=document.getElementById('ipm'),go=document.getElementById('ipGo');
 const std=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-try{if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js')}catch(e){}
+try{if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update())}catch(e){}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!std)B.hidden=false});
 addEventListener('appinstalled',()=>{dp=null;B.hidden=true;M.hidden=true});
 const ask=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==='accepted'){M.hidden=true;B.hidden=true}}else if(ios)document.getElementById('ipIos').hidden=false;else document.getElementById('ipWait').hidden=false};
