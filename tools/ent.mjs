@@ -16,7 +16,7 @@ let best=null;for(const c of C){const ext=c.d.pref<8&&c.y-y0<1.5;const grp=C.fil
  const sc=c.e[0]+c.d.pref+0.35*Math.max(0,c.y-y0)-1.5*Math.min(grp,4)-0.8*Math.min(c.w,3);
  if(!best||sc<best.sc)best={sc,x:c.cx,y:c.y,z:c.cz,nx:c.e[1],nz:c.e[2],nm:c.d.nm,de:c.e[0],grp}}
 console.log(JSON.stringify({best,doors:doors.length,y0,L,H}));
-const rooms=[];for(const n of doc.getRoot().listNodes()){const e=n.getExtras();if(e&&e.type==='room'&&e.name){const w=n.getWorldMatrix();rooms.push({n:e.name,no:e.number||'',lv:e.level||'',a:e.area_m2||0,wx:w[12],wy:w[13],wz:w[14],fx:(w[12]-L[0])/(H[0]-L[0]),fy:(w[13]-L[1])/(H[1]-L[1]),fz:(w[14]-L[2])/(H[2]-L[2])})}}
+const rooms=[];for(const n of doc.getRoot().listNodes()){const e=n.getExtras();if(e&&e.type==='room'&&e.name){const w=n.getWorldMatrix();rooms.push({n:e.name,no:e.number||'',lv:e.level||'',a:e.area_m2||0,wx:w[12],wy:w[13],wz:w[14],...(e.floor_offset_m!=null&&e.eye_height_m!=null?{fo:e.floor_offset_m,eh:e.eye_height_m}:{}),fx:(w[12]-L[0])/(H[0]-L[0]),fy:(w[13]-L[1])/(H[1]-L[1]),fz:(w[14]-L[2])/(H[2]-L[2])})}}
 console.error('rooms',rooms.length);
 if(out.endsWith('.meta.json')){fs.writeFileSync(out,JSON.stringify({ent:{wx:best.x,wy:best.y,wz:best.z,fx:(best.x-L[0])/(H[0]-L[0]),fy:(best.y-L[1])/(H[1]-L[1]),fz:(best.z-L[2])/(H[2]-L[2]),nx:best.nx,nz:best.nz},rooms}));process.exit(0)}
 const j=JSON.parse(fs.readFileSync(out));j.scenes[j.scene||0].extras={ent:{fx:(best.x-L[0])/(H[0]-L[0]),fy:(best.y-L[1])/(H[1]-L[1]),fz:(best.z-L[2])/(H[2]-L[2]),nx:best.nx,nz:best.nz},rooms};fs.writeFileSync(out,JSON.stringify(j));
