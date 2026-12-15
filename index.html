@@ -732,7 +732,7 @@ function bimView(el,url,opt={}){
     const FL=[],ms=[];for(const k of ['str',...MS,'arch']){W[k]=new T3.Group();W[k].scale.setScalar(sc);W[k].position.set(-ctr.x*sc,-bb0.min.y*sc,-ctr.z*sc);W[k].visible=VIS[k];B.add(W[k])}
     root.traverse(o=>{if(o.isMesh)ms.push(o)});
     const mkMat=o=>{const nm=o.material.name||'arch';const d=nm.split(/[~_]/)[0],cl=/_c$/.test(nm),mn=nm.includes('~')?nm.split('~')[1]:'';const k=W[d]?d:(d==='mep'?'hvac':'arch'),pk=MS.includes(k)?'mep':k;const c=o.material.color.clone(),op=o.material.opacity;
-      o.material=new T3.MeshStandardMaterial({color:c,emissive:c.clone().lerp(new T3.Color(0xffffff),.55),emissiveIntensity:0,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[pk]]});o.material.userData.ceil=cl;o.material.userData.mn=mn;if(cl){o.material.transparent=true;o.material.opacity=.35;o.material.depthWrite=false}W[k].add(o);if(pk==='mep')FL.push(o.material);return k};
+      o.material=new T3.MeshStandardMaterial({color:c,emissive:c.clone().lerp(new T3.Color(0xffffff),.55),emissiveIntensity:0,flatShading:true,side:T3.DoubleSide,roughness:.8,metalness:.05,transparent:op<1,opacity:op,depthWrite:op>=1,clippingPlanes:[P[pk]]});o.material.userData.ceil=cl;o.material.userData.mn=mn;if(/_s$/.test(nm)){o.material.polygonOffset=true;o.material.polygonOffsetFactor=2;o.material.polygonOffsetUnits=2}if(cl){o.material.transparent=true;o.material.opacity=.35;o.material.depthWrite=false}W[k].add(o);if(pk==='mep')FL.push(o.material);return k};
     for(const o of ms)mkMat(o);
     hqLoad=()=>{if(!opt.hq||hqState)return;hqState=1;const st=document.createElement('div');st.className='hqst';st.textContent=tx(L('Loading full-detail materials…','جاري تحميل الخامات بالتفاصيل…'));el.appendChild(st);
       const l2=new T3.GLTFLoader();if(window.MeshoptDecoder&&l2.setMeshoptDecoder)l2.setMeshoptDecoder(window.MeshoptDecoder);
@@ -767,7 +767,7 @@ function orbS(C,tl){const o=C.userData.o;if(!o)return;const el=Math.max(.04,Math
 document.querySelectorAll('.cc,#isoB').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.dataset.alt||'ISO 19650:2018 certificate — Sabbour Consulting';d.showModal()}));
 document.getElementById('cdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
 
-(()=>{const BUILD='1797303595';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
+(()=>{const BUILD='1797351035';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setTimeout(chk,3000);})();
 (()=>{let dp=null;const B=document.getElementById('instB'),M=document.getElementById('ipm'),go=document.getElementById('ipGo');
 const std=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
