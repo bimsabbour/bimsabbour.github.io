@@ -1,4 +1,4 @@
-import draco3d0 from "draco3dgltf";import fs from 'fs';
+import draco3d0 from "draco3dgltf";import fs from 'fs';import {descCol} from './desccol.mjs';const DESC=!!process.env.DESC;
 import {NodeIO,Document} from '@gltf-transform/core';import {ALL_EXTENSIONS,KHRMeshQuantization} from '@gltf-transform/extensions';
 import {quantize} from '@gltf-transform/functions';import {MeshoptSimplifier} from 'meshoptimizer';
 await MeshoptSimplifier.ready;
@@ -23,7 +23,7 @@ const G={};const q=v=>Math.round(v*20)/20;
 const mul=(m,x,y,z)=>[m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14]];
 for(const n of src.getRoot().listNodes()){const me=n.getMesh();if(!me)continue;const d=disc(n.getName(),me);if(!d)continue;const W=n.getWorldMatrix();
  for(const p of me.listPrimitives()){const om=p.getMaterial();let c=om?om.getBaseColorFactor():[.8,.8,.8,1];if(d==='ele')c=[.5,.8,1,1];if(d==='fire')c=[.9,.15,.15,1];let a=om&&om.getAlphaMode()==='BLEND'&&c[3]<.95?.45:1;if(d==='arch'){c=a<1?[.62,.76,.84,1]:[...archCol(n.getName()),1]}
-  const ce=d==='arch'&&/^Ceiling|Ceilings/.test(n.getName());if(ce){c=[.96,.96,.95,1];a=1}const hv=d!=='arch'||HEAVY.test(n.getName());const key=`${d}_${q(c[0])}_${q(c[1])}_${q(c[2])}_${a}${hv?'_h':''}${ce?'_c':''}`;const g=G[key]=G[key]||{p:[],i:[],n:0};
+  const ce=d==='arch'&&/^Ceiling|Ceilings/.test(n.getName());if(ce){c=[.96,.96,.95,1];a=1}const dc=DESC&&d==='arch'&&a===1?descCol(n.getExtras()):null;if(dc)c=[...dc,1];const hv=d!=='arch'||HEAVY.test(n.getName());const key=`${d}_${q(c[0])}_${q(c[1])}_${q(c[2])}_${a}${hv?'_h':''}${ce?'_c':''}`;const g=G[key]=G[key]||{p:[],i:[],n:0};
   const P=p.getAttribute('POSITION');const I=p.getIndices();const base=g.n;const e=[0,0,0];
   for(let k=0;k<P.getCount();k++){P.getElement(k,e);const w=mul(W,e[0],e[1],e[2]);g.p.push(w[0],w[1],w[2])}
   g.n+=P.getCount();if(I){for(let k=0;k<I.getCount();k++)g.i.push(I.getScalar(k)+base)}else for(let k=0;k<P.getCount();k++)g.i.push(base+k)}}

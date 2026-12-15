@@ -24,6 +24,7 @@ META=/tmp/X.meta.json node --max-old-space-size=14000 proc3.mjs SRC.glb /tmp/out
 node patchmeta.mjs ../models/NAME.glb /tmp/X.meta.json
 ```
 
+- `DESC=1` (proc2/proc3): architectural colours from each element's Revit **Description** (finish names like Jotun Ochre Clay, Brick Red, Galala marble) — table in `desccol.mjs`. Used for Tuban villa.
 - `proc.mjs` = old pipeline (JSON output, heavier simplification) — kept for reference.
 - Material names encode discipline: `arch_ / str_ / hvac_ / plb_ / fire_ / ele_`, `_h` = simplified heavy group, `_c` = ceiling (always 35% opacity).
 - proc3 names: `disc~RevitMaterial~r_g_b_a` (arch keeps real Revit colours).
