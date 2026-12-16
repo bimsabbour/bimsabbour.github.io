@@ -767,7 +767,7 @@ function orbS(C,tl){const o=C.userData.o;if(!o)return;const el=Math.max(.04,Math
 document.querySelectorAll('.cc,#isoB').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.dataset.alt||'ISO 19650:2018 certificate — Sabbour Consulting';d.showModal()}));
 document.getElementById('cdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
 
-(()=>{const BUILD='1797351035';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
+(()=>{const BUILD='1797439002';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setTimeout(chk,3000);})();
 (()=>{let dp=null;const B=document.getElementById('instB'),M=document.getElementById('ipm'),go=document.getElementById('ipGo');
 const std=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
