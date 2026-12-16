@@ -524,7 +524,7 @@ $('yr').textContent=new Date().getFullYear();
 function hero3D(){
   const T3=window.THREE;if(!T3)return;
   let R;try{R=new T3.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
-  const box=H,lyr=$('lyr'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const box=H,lyr=$('lyr'),reduce=false;
   R.setPixelRatio(Math.min(devicePixelRatio,2));
   const S=new T3.Scene(),C=new T3.PerspectiveCamera(30,1,.1,400);
   C.position.set(40,22,44);orbB(C,0,3.6,0);
@@ -644,7 +644,7 @@ function bimView(el,url,opt={}){
   const T3=window.THREE;if(!T3||!T3.GLTFLoader){el.innerHTML='';return {close(){},set(){}}}
   let R;try{R=new T3.WebGLRenderer({antialias:true,alpha:true})}catch(e){return {close(){},set(){}}}
   R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce=false;
   const S=new T3.Scene(),C=new T3.PerspectiveCamera(30,1,.1,400);C.position.set(27,8.5,29);orbB(C,0,3.8,0);
   S.add(new T3.HemisphereLight(0xeef6ff,0x0b1e31,1.05));const sun=new T3.DirectionalLight(0xffffff,.85);sun.position.set(-14,26,18);S.add(sun);const fill=new T3.DirectionalLight(0x9cc8ea,.35);fill.position.set(18,8,-12);S.add(fill);
   const grid=new T3.GridHelper(64,64,0x2f5578,0x1b3753);grid.position.y=-.05;S.add(grid);
@@ -745,7 +745,7 @@ function orbS(C,tl){const o=C.userData.o;if(!o)return;const el=Math.max(.04,Math
 document.querySelectorAll('.cc,#isoB').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.dataset.alt||'ISO 19650:2018 certificate — Sabbour Consulting';d.showModal()}));
 document.getElementById('cdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
 
-(()=>{const BUILD='1797445773';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
+(()=>{const BUILD='1797446454';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setTimeout(chk,3000);})();
 (()=>{let dp=null;const B=document.getElementById('instB'),M=document.getElementById('ipm'),go=document.getElementById('ipGo');
 const std=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
