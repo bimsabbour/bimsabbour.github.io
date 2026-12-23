@@ -30,6 +30,17 @@ node patchmeta.mjs ../models/NAME.glb /tmp/X.meta.json
 - proc3 names: `disc~RevitMaterial~r_g_b_a` (arch keeps real Revit colours).
 - If a GLB fails with broken node refs (draco_decoder exports), repair children indices first (see git history, building B).
 
+## One building split into one file per discipline (The Ark)
+
+```
+node ent.mjs ARC.glb ark.meta.json      # rooms + entrance (check/fix `ent` by hand)
+META=ark.meta.json TEX=tex.json node --max-old-space-size=6500 multi.mjs the-ark ARC=a.glb STR=s.glb MEP=m.glb
+HQ=1 META=ark.meta.json TEX=tex.json node --max-old-space-size=6500 multi.mjs the-ark-hq ARC=a.glb STR=s.glb MEP=m.glb
+```
+
+- `TEX` (optional) = JSON of material name -> average texture colour [r,g,b]. Finish colours are the `FIN` table in `multi.mjs`.
+- Piles are skipped. `_b` = structure drawn behind its painted arch copy (`_s`). Card option `fit` scales wide sites down.
+
 ## Before every push
 1. Syntax-check the inline JS (an unescaped `'` once broke the whole site).
 2. `./bump.sh` — bumps `version.txt` + `BUILD` so installed apps auto-reload.
