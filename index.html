@@ -745,7 +745,7 @@ function orbS(C,tl){const o=C.userData.o;if(!o)return;const el=Math.max(.04,Math
 document.querySelectorAll('.cc,#isoB').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.dataset.alt||'ISO 19650:2018 certificate — Sabbour Consulting';d.showModal()}));
 document.getElementById('cdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
 
-(()=>{const BUILD='1797446454';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
+(()=>{const BUILD='1798035711';const chk=()=>fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,1);location.reload()}}).catch(()=>{});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setTimeout(chk,3000);})();
 (()=>{let dp=null;const B=document.getElementById('instB'),M=document.getElementById('ipm'),go=document.getElementById('ipGo');
 const std=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -756,7 +756,10 @@ const ask=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.
 B.onclick=()=>{if(dp)ask();else{M.hidden=false;ask()}};go.onclick=ask;document.getElementById('ipX').onclick=()=>{M.hidden=true;history.replaceState(null,'',location.pathname+location.hash)};
 if(!std&&/[?&](app|install)\b/.test(location.search)){M.hidden=false;if(ios){go.hidden=true;document.getElementById('ipIos').hidden=false}}
 if(ios&&!std)B.hidden=false})();
-if(window.THREE)hero3D();else addEventListener('load',hero3D,{once:true});
+/* the 3D hero starts on the visitor's first interaction; until then the static drawing shows. Keeps the first load light (Google's page test times out on the live 3D) */
+(()=>{const EV=['pointermove','pointerdown','touchstart','wheel','keydown','scroll'];let on=false;
+const go=e=>{if(on||(e.type==='scroll'&&scrollY<40))return;on=true;EV.forEach(n=>removeEventListener(n,go,true));if(document.readyState==='complete')hero3D();else addEventListener('load',hero3D,{once:true})};
+EV.forEach(n=>addEventListener(n,go,{capture:true,passive:true}))})();
 
 /* always open at the very top unless the link names a section */
 if(!location.hash||location.hash==='#home'){try{history.scrollRestoration='manual'}catch(e){}const top=()=>{scrollTo({top:0,behavior:'instant'});onS()};top();addEventListener('load',top,{once:true})}
