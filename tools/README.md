@@ -39,6 +39,7 @@ HQ=1 META=ark.meta.json TEX=tex.json node --max-old-space-size=6500 multi.mjs th
 ```
 
 - `TEX` (optional) = JSON of material name -> average texture colour [r,g,b]. Finish colours are the `FIN` table in `multi.mjs`.
+- `FIN=fin/x.json` = finish colours of one project; `BOX=x0,z0,x1,z1` drops strays; `FLOOR` / `TOP` clamp heights. NEOM Hampton: `FIN=fin/neom-hampton.json BOX=-52,-48,150,32 TOP=20.5 FLOOR=-5.6`, entrance wx 63.6 wy .55 wz -.4 nz 1.
 - Piles are skipped. `_b` = structure drawn behind its painted arch copy (`_s`). Card option `fit` scales wide sites down.
 
 ## Before every push
